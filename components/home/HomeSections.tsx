@@ -17,7 +17,8 @@ import {
 } from "@/lib/constants";
 import lounge from "@/public/images/office/october-2026/harmony-lounge-logo-wall.jpg";
 import providerAtWork from "@/public/images/office/october-2026/daxxify-treatment-sarasota.jpg";
-import storefront from "@/public/images/office/october-2026/harmony-storefront-sunny.jpg";
+// Storefront with the arched windows and gold sign (supplied by Hayden, Dec 2026).
+import storefront from "@/public/images/office/december-2026/harmony-storefront-arches.jpg";
 import injectables from "@/public/images/blogs/harmony-editorial/sculptra-vs-dermal-fillers-sarasota.webp";
 import lasers from "@/public/images/blogs/harmony-editorial/rf-microneedling-vs-co2-laser-sarasota.webp";
 import facials from "@/public/images/blogs/harmony-editorial/revivamask-recovery-mask-sarasota.png";
