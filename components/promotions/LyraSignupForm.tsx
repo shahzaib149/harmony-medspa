@@ -110,7 +110,8 @@ export default function LyraSignupForm() {
         <p>Your first holiday reveal opens <strong>Monday, December 14</strong>. We’ll send it the way you chose.</p>
         <p>We’re so glad we met you at Lyra.</p>
         <a className={styles.btn} href={ONLINE_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Consultation</a>
-        <div><Link className={styles.calendarLink} href="/christmas">See the 12 Days of Christmas</Link></div>
+        {/* /christmas opens Dec 12; point it back there then. */}
+        <div><Link className={styles.calendarLink} href="/">Explore Harmony Med Spa</Link></div>
         <p className={styles.fine}>Questions? Call <a href="tel:+19419238990">(941) 923-8990</a>, Mon–Fri 9–5.</p>
       </div>
     );
