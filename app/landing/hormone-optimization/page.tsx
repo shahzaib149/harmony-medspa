@@ -3,23 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
-  FAQ, FinalCta, Hero, LandingShell, LeadForm, OfferCard, Providers, SectionHead, StepTimeline, TrustStrip,
+  FAQ, FinalCta, Hero, LandingShell, LeadForm, Providers, SectionHead, StepTimeline, TrustStrip,
 } from "@/components/landing/november/blocks";
-import { CountdownPill } from "@/components/landing/november/client";
 import styles from "@/components/landing/november/November.module.css";
-import { hormoneOffer, OFFER_END_LABEL } from "@/lib/data/novemberOffers";
+import { hormoneOffer } from "@/lib/data/novemberOffers";
 
 const pageUrl = "/landing/hormone-optimization";
 const socialImage = "https://www.harmonymedspafl.com/images/office/october-2026/wellness-blood-pressure-check.jpg";
 
 export const metadata: Metadata = {
-  title: "Hormone Optimization Exam in Sarasota, $150 This November",
-  description: "Start hormone optimization at Harmony Med Spa in Sarasota with a $150 exam this November (reg. $306), including a personalized plan and a year of follow-ups.",
+  title: "Hormone Optimization in Sarasota | Book a Consultation",
+  description: "Start hormone optimization at Harmony Med Spa in Sarasota with a provider consultation, a plan built around your labs, and follow-up care.",
   alternates: { canonical: pageUrl },
   robots: { index: false, follow: true },
   openGraph: {
-    title: "Hormone Optimization Exam in Sarasota | Harmony Med Spa",
-    description: "A $150 hormone exam this November (reg. $306), with a personalized plan and a full year of follow-up visits.",
+    title: "Hormone Optimization in Sarasota | Harmony Med Spa",
+    description: "Book a hormone consultation at Harmony Med Spa in Sarasota, with a plan built around your labs and follow-up care.",
     url: pageUrl,
     images: [{ url: socialImage, width: 1920, height: 1440, alt: "A patient's wellness check at Harmony Med Spa in Sarasota" }],
   },
@@ -28,11 +27,11 @@ export const metadata: Metadata = {
 const HEROES = {
   default: {
     title: "Feel Like Yourself Again",
-    sub: `Your hormone exam is now $${hormoneOffer.examPrice} (reg. $${hormoneOffer.regularPrice}), with your personalized plan and a full year of follow-up visits.`,
+    sub: "Start with a consultation with our Nurse Practitioner, then a personalized plan built around your symptoms and your labs.",
   },
   menopause: {
     title: "Menopause & Perimenopause Support in Sarasota",
-    sub: `Hot flashes, poor sleep, low energy or mood changes? Start with a $${hormoneOffer.examPrice} hormone exam and a plan built around your labs.`,
+    sub: "Hot flashes, poor sleep, low energy or mood changes? Start with a consultation and a plan built around your labs.",
   },
 } as const;
 
@@ -46,28 +45,30 @@ const steps = [
 ];
 
 const faqs = [
-  { q: `Who can get the $${hormoneOffer.examPrice} exam?`, a: "New patients and existing Harmony patients who want to start the hormone program." },
-  { q: `Are labs included in the $${hormoneOffer.examPrice}?`, a: "Lab work is billed separately. We'll go over lab work at your exam." },
+  { q: "Who can book a consultation?", a: "New patients and existing Harmony patients who want to start the hormone program. Eligibility is determined at your consultation." },
+  { q: "Are labs included?", a: "Lab work is billed separately. We'll go over lab work at your consultation." },
   { q: "Is hormone therapy covered by insurance?", a: "Coverage depends on your plan. Ask our team and we will tell you what to expect before your exam." },
   { q: "How soon might I notice a difference?", a: "It varies from person to person. Your provider will talk you through what to expect for your plan at your exam." },
   { q: "Pellets, creams or injections: what's the difference?", a: "They are different ways of delivering hormones. Pellets are placed under the skin and release hormones gradually over several months; creams are applied regularly; injections are given on a schedule. Your provider will explain which options fit you." },
-  { q: "Do you offer virtual follow-ups?", a: "Yes. The year of follow-up visits included with your exam can be in office or virtual." },
+  { q: "Do you offer virtual follow-ups?", a: "Yes. Follow-up visits can be in office or virtual. Our team will explain what your plan includes at your consultation." },
   { q: "Who is a good candidate?", a: "Adults with symptoms such as low energy, poor sleep, mood changes, hot flashes, or low drive. Hormone therapy isn't right for everyone; your exam determines whether it is appropriate for you." },
 ];
 
 export default async function HormoneOptimizationLandingPage({ searchParams }: { searchParams: Promise<{ focus?: string | string[] }> }) {
   const { focus } = await searchParams;
   const hero = focus === "menopause" ? HEROES.menopause : HEROES.default;
-  const regular = hormoneOffer.regularPriceConfirmed ? hormoneOffer.regularPrice : undefined;
-
   return (
-    <LandingShell tint="sand" bookLabel={`Book my $${hormoneOffer.examPrice} exam`}>
+    <LandingShell
+      tint="sand"
+      bookLabel="Book a Consultation"
+      complianceLine="Treatment eligibility is determined at your consultation. Lab work is billed separately. Results vary."
+    >
       <Hero
         eyebrow="Hormone Optimization · Sarasota"
         title={hero.title}
         sub={hero.sub}
-        badge={<><span className={styles.badge}>${hormoneOffer.examPrice} Hormone Exam · Ends Nov 30</span><CountdownPill label="November offer" /></>}
-        primaryLabel={`Book My $${hormoneOffer.examPrice} Exam`}
+        badge={null}
+        primaryLabel="Book a Consultation"
         image="/images/office/october-2026/wellness-blood-pressure-check.jpg"
         imageAlt="A patient relaxing during a wellness check in a Harmony Med Spa treatment room"
         form={(
@@ -75,10 +76,10 @@ export default async function HormoneOptimizationLandingPage({ searchParams }: {
             source="Hormone Optimization Landing Page"
             treatmentInterest={hormoneOffer.treatmentInterest}
             landingUrl={pageUrl}
-            offerCode={hormoneOffer.offerCode}
-            heading={`Request your $${hormoneOffer.examPrice} exam.`}
+            kicker="Hormone optimization · request your visit"
+            heading="Book a consultation."
             subheading="Share the best way to reach you. Our Sarasota team will call to schedule your visit."
-            submitLabel={`Request my $${hormoneOffer.examPrice} exam`}
+            submitLabel="Book a Consultation"
             options={[hormoneOffer.treatmentInterest, "Not sure — I’d like guidance"]}
           />
         )}
@@ -93,27 +94,6 @@ export default async function HormoneOptimizationLandingPage({ searchParams }: {
         </ul>
         <p className={styles.note}>These can have many causes. Your exam helps find yours.</p>
       </section>
-
-      <div className={styles.tinted}>
-        <section className={styles.section} aria-labelledby="offer-title">
-          <div className={styles.offerLayout}>
-            <div className={styles.offerCopy} data-reveal>
-              <p className={styles.eyebrow}>November offer</p>
-              <h2 id="offer-title">Your ${hormoneOffer.examPrice} exam includes a full year of care</h2>
-              <p>This is more than a discounted consultation. Your exam starts a year of provider-guided care, with follow-up visits included so your plan can change as you do.</p>
-            </div>
-            <OfferCard
-              label={`Hormone Exam · Save $${hormoneOffer.savings}`}
-              price={hormoneOffer.examPrice}
-              regular={regular}
-              includes={hormoneOffer.includes}
-              terms={`${hormoneOffer.eligibility} ${hormoneOffer.labsNote} Treatment eligibility is determined by your provider. Offer valid through ${OFFER_END_LABEL}.`}
-              endLabel="Ends Nov 30"
-              ctaLabel={`Book My $${hormoneOffer.examPrice} Exam`}
-            />
-          </div>
-        </section>
-      </div>
 
       <section className={styles.section} aria-labelledby="steps-title">
         <SectionHead eyebrow="How it works" title="Four steps, one provider-guided plan" id="steps-title" />
@@ -168,8 +148,8 @@ export default async function HormoneOptimizationLandingPage({ searchParams }: {
 
       <FinalCta
         title="Start feeling like yourself again"
-        body={`Your $${hormoneOffer.examPrice} exam includes a personalized plan and 12 months of follow-up visits. Offer ends November 30.`}
-        primaryLabel={`Book My $${hormoneOffer.examPrice} Exam`}
+        body="Book a consultation with our Nurse Practitioner to talk through your symptoms, your labs, and your options."
+        primaryLabel="Book a Consultation"
         image="/images/office/october-2026/harmony-storefront-sunny.jpg"
         imageAlt="The Harmony Med Spa storefront in Gulf Gate, Sarasota"
       />

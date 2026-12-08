@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Daxxify in Sarasota, FL",
   description:
-    "Daxxify at Harmony Med Spa in Sarasota, FL, priced at $12 per unit with complimentary injectable consultations. Earn REVA Rewards and book online.",
+    "Daxxify frown line treatment at Harmony Med Spa in Sarasota, FL. Book a consultation, earn REVA Rewards, and book online.",
   alternates: { canonical: "/daxxify" },
   openGraph: openGraphFor("/daxxify"),
 };
@@ -12,11 +12,14 @@ import { Search } from "lucide-react";
 import SiteHeader from "@/components/layout/SiteHeader";
 import HeroMedia from "@/components/layout/HeroMedia";
 import SiteFooter from "@/components/layout/SiteFooter";
-import ServicePricing from "@/components/pricing/ServicePricing";
+import { LeadForm } from "@/components/landing/november/blocks";
 import TypewriterText from "@/components/ui/TypewriterText";
 import RouteSchema from "@/components/seo/RouteSchema";
 import RevaRewards from "@/components/service/RevaRewards";
 import { openGraphFor } from "@/lib/seo/metadata";
+
+/** Hidden until Harmony confirms written patient consent for this before/after image (Dec 8, 2026). */
+const SHOW_BEFORE_AFTER = false;
 
 const studyPoints = [
   "There were no serious treatment-related side effects in clinical trials for DAXXIFY(TM).",
@@ -27,12 +30,26 @@ const studyPoints = [
 export default function DaxxifyPage() {
   return (
     <main className="daxxify-page min-h-[100vh] bg-[#fff] text-[#4b5663]">
-      <RouteSchema path="/daxxify" />
+      {/* No price offers in schema: the pricing block is off this page (Google Ads destination, Dec 2026). */}
+      <RouteSchema path="/daxxify" prices={[]} />
       <SiteHeader className="team-header" />
 
       <section className="service-detail-hero has-media grid [place-items:center] min-h-[320px] [background:linear-gradient(rgba(0,0,0,0.62),rgba(0,0,0,0.62)),radial-gradient(circle_at_28%_32%,rgba(255,255,255,0.08),transparent_22%),radial-gradient(circle_at_72%_46%,rgba(255,255,255,0.07),transparent_26%),repeating-linear-gradient(18deg,rgba(255,255,255,0.022)_0_2px,transparent_2px_8px),linear-gradient(135deg,#292929,#111_54%,#262626)] [&_h1]:m-0 [&_h1]:text-[var(--gold)] [&_h1]:text-[length:clamp(44px,4vw,60px)] [&_h1]:leading-[1.05] [&_h1]:font-thin max-[720px]:min-h-[230px] max-[720px]:px-[20px] max-[720px]:text-center">
         <HeroMedia path="/daxxify" />
         <h1><TypewriterText text="daxxify" letterDelay={110} caret ignoreReducedMotion /></h1>
+      </section>
+
+      <section className="w-[min(100%_-_48px,720px)] mx-auto pt-[64px] max-[720px]:w-[min(100%_-_32px,640px)] max-[720px]:pt-[44px]" aria-label="Request a Daxxify consultation">
+        <LeadForm
+          source="Injectables Landing Page"
+          treatmentInterest="Daxxify / Injectables"
+          landingUrl="/daxxify"
+          kicker="Daxxify · request your visit"
+          heading="Book a consultation."
+          subheading="Share the best way to reach you. Our Sarasota team will call to schedule your visit."
+          submitLabel="Book a Consultation"
+        />
+        <p className="mt-[16px] mb-0 text-[length:15px] text-[#4b5663]">Treatment eligibility and dosing are determined by your provider.</p>
       </section>
 
       <section className="grid grid-cols-[minmax(0,820px)_390px] gap-[78px] w-[min(100%_-_48px,1280px)] my-0 mx-auto pt-[92px] pb-[126px] px-0 max-[1050px]:grid-cols-[minmax(0,820px)] max-[1050px]:justify-center max-[1050px]:gap-[48px] max-[720px]:w-[min(100%_-_32px,640px)] max-[720px]:pt-[58px] max-[720px]:pb-[86px]">
@@ -68,13 +85,15 @@ export default function DaxxifyPage() {
             <p className="mt-0 mb-[28px] max-w-[840px]">
               Conventional injectables typically last 3 to 4 months and can require up to 4 treatments a year to maintain results. With DAXXIFY(TM), some patients can keep frown lines smoother for a full year with as few as 2 treatments.
             </p>
-            <Image
-              className="w-full h-auto rounded-[8px] mt-[34px]"
-              src="/images/services/daxxify/changes.jpg"
-              alt="Daxxify before and after clinical result examples"
-              width={1364}
-              height={508}
-            />
+            {SHOW_BEFORE_AFTER && (
+              <Image
+                className="w-full h-auto rounded-[8px] mt-[34px]"
+                src="/images/services/daxxify/changes.jpg"
+                alt="Daxxify before and after clinical result examples"
+                width={1364}
+                height={508}
+              />
+            )}
             <p className="mt-[34px] mb-0 max-w-[840px]">
               At least 50% of patients in clinical studies had no or minor frown lines 6 months after treatment.
             </p>
@@ -149,8 +168,6 @@ export default function DaxxifyPage() {
           </Link>
         </aside>
       </section>
-
-      <ServicePricing path="/daxxify" />
 
       <RevaRewards variant="daxxify" />
 

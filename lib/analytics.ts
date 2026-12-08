@@ -171,14 +171,15 @@ export function confirmLeadResponse(response: Response): SuccessfulLeadResponse 
   return response as SuccessfulLeadResponse;
 }
 
-export function trackLead(response: SuccessfulLeadResponse) {
+/** `leadParameters` (e.g. `{ form: "lyra" }`) are added to the GA4 generate_lead event only. */
+export function trackLead(response: SuccessfulLeadResponse, leadParameters: Record<string, string> = {}) {
   if (!response || !response.ok || !confirmed.has(response) || tracked.has(response)) return;
   tracked.add(response);
   if (/^AW-\d+\/[A-Za-z0-9_-]+$/.test(leadSendTo)) {
     trackingRuntime()?.event("conversion", { send_to: leadSendTo, value: 100, currency: "USD" });
   }
   if (validMeasurementId) trackingRuntime()?.event("generate_lead", {
-    send_to: validMeasurementId, value: 100, currency: "USD",
+    ...leadParameters, send_to: validMeasurementId, value: 100, currency: "USD",
   });
 }
 

@@ -1,6 +1,30 @@
 import { attributionFields, referrerSource } from "./analytics/attribution";
 import { confirmLeadResponse } from "./analytics";
-import { CONTACT_WEBHOOK_URL, GIFT_CARD_WEBHOOK_URL } from "@/lib/constants";
+import { CONTACT_WEBHOOK_URL, GIFT_CARD_WEBHOOK_URL, LYRA_EVENT_WEBHOOK_URL } from "@/lib/constants";
+
+/**
+ * Lyra event signups (Dec 2026) go to their own Make scenario, never Speed to Lead.
+ * Attribution keys match the approved Lyra payload exactly (no raw utm_* keys).
+ */
+export async function submitLyraSignup(payload: Record<string, unknown>) {
+  if (!LYRA_EVENT_WEBHOOK_URL) throw new Error("Lyra signup endpoint is not configured");
+  const stored = attributionFields();
+  // Approved preview fallback: a visit with no stored campaign is credited to the event page.
+  const a = stored["UTM Source"] ? stored : {
+    ...stored, "UTM Source": "lyra", "UTM Medium": stored["UTM Medium"] || "event_page", "UTM Campaign": stored["UTM Campaign"] || "lyra_2026_12_10",
+  };
+  const response = await fetch(LYRA_EVENT_WEBHOOK_URL, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...payload,
+      "UTM Source": a["UTM Source"], "UTM Medium": a["UTM Medium"], "UTM Campaign": a["UTM Campaign"],
+      "UTM Content": a["UTM Content"], "UTM Term": a["UTM Term"], "UTM Ad Group": a["UTM Ad Group"], GCLID: a.GCLID,
+      "Page URL": window.location.href, "Landing URL": window.location.href,
+      referrerSource: referrerSource(),
+    }),
+  });
+  return confirmLeadResponse(response);
+}
 
 export type LeadFields = {
   name: string;
