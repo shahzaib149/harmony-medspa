@@ -4,7 +4,8 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, LockKeyhole } from "lucide-react";
 import { trackGiftCardRequest } from "@/lib/analytics";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/constants";
-import { GIFT_CARD_BONUS_MINIMUM, GIFT_CARD_BONUS_RATE, formatUsd, giftCardBonusSmallPrint } from "@/lib/data/blackFriday2026";
+import { GIFT_CARD_BONUS_OVER, giftCardBonusCopy, giftCardBonusFor } from "@/lib/data/giftCardBonusDecember";
+import { useGiftCardBonusActive } from "@/lib/promotions/useGiftCardBonusActive";
 import { clientBlackFridayPhase } from "@/lib/promotions/blackFriday";
 import { formatUsPhoneE164, submitGiftCardRequest } from "@/lib/submitLead";
 import { GiftCardArt } from "@/components/promotions/noir/NoirParts";
@@ -35,8 +36,8 @@ function parseAmount(value: string): number {
   if (!/^\d+(\.\d{1,2})?$/.test(clean)) return NaN;
   return Number(clean);
 }
-export function giftCardBonus(amount: number): number {
-  return amount >= GIFT_CARD_BONUS_MINIMUM ? Math.round(amount * GIFT_CARD_BONUS_RATE * 100) / 100 : 0;
+function formatUsd(value: number): string {
+  return value.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function useAnimated(value: number) {
@@ -93,7 +94,8 @@ export default function GiftCardRequest() {
   const set = (key: keyof Draft) => (value: string) => setDraft((current) => ({ ...current, [key]: value }));
   const amount = parseAmount(draft.amount);
   const validAmount = Number.isFinite(amount) && amount > 0;
-  const bonus = validAmount ? giftCardBonus(amount) : 0;
+  const bonusActive = useGiftCardBonusActive();
+  const bonus = validAmount && bonusActive ? giftCardBonusFor(amount) : 0;
   const shownAmount = useAnimated(validAmount ? amount : 0);
   const shownBonus = useAnimated(bonus);
 
@@ -147,7 +149,7 @@ export default function GiftCardRequest() {
       });
       trackGiftCardRequest(response, amount);
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
-      setDone({ first: draft.pFirst.trim(), method, amount, bonus: clientBlackFridayPhase() === "public" ? bonus : 0 });
+      setDone({ first: draft.pFirst.trim(), method, amount, bonus });
       setStatus("success");
       setAnnounce(`Thank you, ${draft.pFirst.trim()}! Your gift card request was received.`);
       document.getElementById("request")?.scrollIntoView({ block: "start" });
@@ -182,7 +184,7 @@ export default function GiftCardRequest() {
           <GiftCardArt
             className={styles.liveCard}
             amount={<>{formatUsd(shownAmount).replace(/\.00$/, "")}</>}
-            ribbon={bonus > 0 ? <span className={noir.giftRibbon} data-bf-show="public">+{formatUsd(bonus).replace(/\.00$/, "")} BONUS</span> : null}
+            ribbon={bonus > 0 ? <span className={noir.giftRibbon}>+{formatUsd(bonus).replace(/\.00$/, "")} BONUS</span> : null}
           />
         </div>
         <div className={styles.privacy}>
@@ -199,7 +201,7 @@ export default function GiftCardRequest() {
               <h2 className={styles.successTitle}>Thank you, {done.first}!</h2>
               <p>We&apos;ll contact you by {done.method === "SMS" ? "text message" : "phone call"} to finalize your {formatUsd(done.amount)} gift card and arrange secure payment.</p>
               <p className={styles.successPrivacy}>We&apos;ll only ever contact you, never the gift recipient, so your surprise stays a surprise.</p>
-              {done.bonus > 0 ? <p className={styles.successBonus}>Black Friday bonus: you&apos;ll receive {formatUsd(done.bonus)} in bonus promotional credit after payment, usable starting December 1, 2026.</p> : null}
+              {done.bonus > 0 ? <p className={styles.successBonus}>December bonus: you&apos;ll receive {formatUsd(done.bonus)} in bonus credit after payment, for regular-priced services and skincare.</p> : null}
               <p className={styles.successCall}>Questions? Call <a href={`tel:+1${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
             </div>
           </div>
@@ -238,22 +240,21 @@ export default function GiftCardRequest() {
                   <input id="gc-amount" className={styles.moneyInput} type="text" inputMode="decimal" autoComplete="off" placeholder="250"
                     value={draft.amount} onChange={(e) => set("amount")(e.target.value.replace(/[^\d.,]/g, ""))}
                     onBlur={() => { if (validAmount) set("amount")(amount.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })); }}
-                    aria-required="true" aria-invalid={Boolean(errors.amount)} aria-describedby={`${errors.amount ? "gc-amount-error " : ""}gc-calc`} />
+                    aria-required="true" aria-invalid={Boolean(errors.amount)} aria-describedby={[errors.amount ? "gc-amount-error" : "", bonusActive ? "gc-calc" : ""].filter(Boolean).join(" ") || undefined} />
                 </div>
                 {errors.amount ? <p id="gc-amount-error" className={styles.fieldError}>{errors.amount}</p> : null}
               </div>
 
-              <div id="gc-calc" className={styles.calc} data-bf-show="early public" aria-live="polite">
-                {validAmount && amount >= GIFT_CARD_BONUS_MINIMUM ? (
-                  <>
-                    <p data-bf-show="public" className={styles.calcLine}>You&apos;ll receive <strong>{formatUsd(shownBonus)}</strong> in bonus promotional credit.</p>
-                    <p data-bf-show="early" className={styles.calcLine}>Preview: purchase between Nov 27–30 to receive <strong>{formatUsd(shownBonus)}</strong> in bonus credit.</p>
-                  </>
-                ) : (
-                  <p className={styles.calcLine}>A minimum gift card purchase of $100 is required to qualify for the Black Friday bonus.</p>
-                )}
-                <p className={styles.calcSmall}>{giftCardBonusSmallPrint}</p>
-              </div>
+              {bonusActive ? (
+                <div id="gc-calc" className={styles.calc} aria-live="polite">
+                  {validAmount && amount > GIFT_CARD_BONUS_OVER ? (
+                    <p className={styles.calcLine}>You&apos;ll receive a <strong>{formatUsd(shownBonus)}</strong> bonus.</p>
+                  ) : (
+                    <p className={styles.calcLine}>{giftCardBonusCopy.minimumNote}</p>
+                  )}
+                  <p className={styles.calcSmall}>{giftCardBonusCopy.smallPrint}</p>
+                </div>
+              ) : null}
 
               <div className={styles.field} role="radiogroup" aria-labelledby="gc-method-label" aria-describedby={errors.method ? "gc-method-error" : undefined}>
                 <span id="gc-method-label" className={styles.label}>Preferred Method of Contact <span aria-hidden="true" className={styles.req}>*</span></span>

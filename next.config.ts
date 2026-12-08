@@ -59,7 +59,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/landing/black-friday", destination: "/black-friday", permanent: true },
+      // December 2026 cleanup: the Black Friday and November pages ended Nov 30. 301s keep old ads, emails
+      // and indexed links alive (query strings such as gclid/utm pass through).
+      { source: "/black-friday", destination: "/gift-cards", statusCode: 301 },
+      { source: "/black-friday/:path*", destination: "/gift-cards", statusCode: 301 },
+      { source: "/landing/black-friday", destination: "/gift-cards", statusCode: 301 },
+      { source: "/landing/november-specials", destination: "/", statusCode: 301 },
+      { source: "/landing/november-specials/:path*", destination: "/", statusCode: 301 },
       {
         source: "/:path*",
         has: [{ type: "host", value: "harmony-medspa.vercel.app" }],

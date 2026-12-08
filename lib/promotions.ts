@@ -31,8 +31,10 @@ export const novemberSpecials = {
   terms: "Offers valid November 1–30, 2026. Hormone exam $150 (regular $306). IV discount excludes add-ons. Vitamin injection purchases valid for one year; mix and match and use on different days. Skincare gift: one per qualifying purchase, while supplies last. Treatment eligibility is determined at your consultation.",
 } as const;
 
-export function novemberSpecialsActive(now = new Date()) {
-  return now.getTime() >= Date.parse(novemberSpecials.startsAt) && now.getTime() < Date.parse(novemberSpecials.endsAt);
+/** Disabled sitewide in the December 2026 cleanup (the offers ended Nov 30). The popup component is kept but never opens. */
+export function novemberSpecialsActive(_now = new Date()): boolean {
+  void _now;
+  return false;
 }
 
 export function promotionStatus(now = new Date()): "upcoming" | "active" | "ended" {

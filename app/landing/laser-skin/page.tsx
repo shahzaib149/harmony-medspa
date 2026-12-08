@@ -4,18 +4,17 @@ import { ArrowUpRight, BadgeCheck, Images, Info, Stethoscope } from "lucide-reac
 import {
   FAQ, FinalCta, Hero, LandingShell, LeadForm, Providers, SectionHead, StepTimeline,
 } from "@/components/landing/november/blocks";
-import { CountdownPill } from "@/components/landing/november/client";
 import SkinPlan from "@/components/landing/november/SkinPlan";
 import styles from "@/components/landing/november/November.module.css";
 import laser from "@/components/landing/november/Laser.module.css";
-import { formatPrice, LASER_COMPLIANCE_LINE, laserOffer } from "@/lib/data/novemberOffers";
+import { laserOffer } from "@/lib/data/novemberOffers";
 
 const pageUrl = "/landing/laser-skin";
 const socialImage = "https://www.harmonymedspafl.com/images/office/october-2026/laser-treatment-room.jpg";
 
 export const metadata: Metadata = {
   title: "RF Microneedling + CO2 Laser in Sarasota",
-  description: "RF microneedling and fractional CO2 in one plan for wrinkles, texture and dark spots. MD & NP-led care in Sarasota. Ask about November combo pricing.",
+  description: "RF microneedling and fractional CO2 in one plan for wrinkles, texture and dark spots. MD & NP-led care in Sarasota. Book a consultation.",
   alternates: { canonical: pageUrl },
   robots: { index: false, follow: true },
   openGraph: {
@@ -77,20 +76,19 @@ const faqs = [
   { q: "How much downtime should I plan for?", a: `Downtime varies with your plan and your skin. ${CONSULT}` },
   { q: "How many sessions will I need?", a: `It depends on your goals and how your skin responds. ${CONSULT}` },
   { q: "Does it hurt?", a: `Comfort varies from person to person. ${CONSULT}` },
-  { q: "What does it cost?", a: "Packages are available, including a 3-treatment Fractional CO2 face package. November combo pricing is still being finalized, so ask our team for current pricing." },
+  { q: "What does it cost?", a: `Pricing depends on your personalized plan, and packages are available. ${CONSULT}` },
   { q: "Can I combine it with other treatments?", a: `Often, yes. ${CONSULT}` },
 ];
 
 export default function LaserSkinLandingPage() {
-  const packagePrice = laserOffer.co2PackageConfirmed && laserOffer.co2PackagePrice ? formatPrice(laserOffer.co2PackagePrice) : null;
   return (
-    <LandingShell tint="porcelain" bookLabel="Book a skin consult" complianceLine={LASER_COMPLIANCE_LINE}>
+    <LandingShell tint="porcelain" bookLabel="Book a Consultation">
       <Hero
         eyebrow="RF Microneedling + Fractional CO2 · Sarasota"
         title="Turn Back Signs of Aging With RF Microneedling + CO2"
         sub="Our most advanced combination for wrinkles, texture and hyperpigmentation, matched to your skin."
-        badge={<><span className={styles.badge}>November: ask about combo pricing</span><CountdownPill label="November offers" /></>}
-        primaryLabel="Book a Skin Consultation"
+        badge={<span className={styles.badge}>Consultation first · Plan matched to your skin</span>}
+        primaryLabel="Book a Consultation"
         image="/images/office/october-2026/laser-treatment-room.jpg"
         imageAlt="A Harmony Med Spa laser treatment room with a treatment chair and laser devices"
         aside={(
@@ -106,9 +104,8 @@ export default function LaserSkinLandingPage() {
             source={laserOffer.source}
             treatmentInterest={laserOffer.treatmentInterest}
             landingUrl={pageUrl}
-            offerCode={laserOffer.offerCode}
-            kicker="Skin consultation · November"
-            heading="Ask about November pricing."
+            kicker="Skin consultation"
+            heading="Book a Consultation."
             subheading="Share the best way to reach you. Our Sarasota team will call to book your skin consultation."
             submitLabel="Book my skin consultation"
             options={[laserOffer.treatmentInterest, "RF Microneedling", "Fractional CO2 Laser", "Not sure — I’d like guidance"]}
@@ -154,8 +151,7 @@ export default function LaserSkinLandingPage() {
         <div className={laser.pricingNote} data-reveal>
           <Info size={20} aria-hidden="true" style={{ color: "var(--gold)", marginTop: 3 }} />
           <p>
-            <strong>Packages available</strong>, including a 3-treatment Fractional CO2 face package
-            {packagePrice ? ` (${packagePrice})` : ""}. November combo pricing: ask our team.
+            <strong>Packages available.</strong> We&apos;ll go over pricing for your plan at your consultation.
           </p>
         </div>
 
@@ -177,8 +173,8 @@ export default function LaserSkinLandingPage() {
 
       <FinalCta
         title="Plan your skin, surface and depth"
-        body="Start with a skin consultation. We'll match the plan to your skin and ask about November combo pricing with you."
-        primaryLabel="Book a Skin Consultation"
+        body="Start with a skin consultation. We'll match the plan to your skin and go over timing, downtime and pricing with you."
+        primaryLabel="Book a Consultation"
         image="/images/office/october-2026/harmony-storefront-sunny.jpg"
         imageAlt="The Harmony Med Spa storefront in Gulf Gate, Sarasota"
       />

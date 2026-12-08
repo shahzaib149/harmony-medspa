@@ -8,8 +8,8 @@ export const OFFER_END = "2026-11-30";
 export const OFFER_ENDS_AT = "2026-12-01T00:00:00-05:00";
 export const OFFER_END_LABEL = "November 30, 2026";
 
-export const COMPLIANCE_LINE =
-  "Offers valid November 1–30, 2026. Hormone exam $150 (regular $306). IV discount excludes add-ons. Vitamin injection purchases valid for one year. Treatment eligibility is determined at your consultation. Results vary.";
+/** Default landing footer line (December 2026 cleanup: no offer dates or prices). */
+export const COMPLIANCE_LINE = "Provider approval required. Eligibility determined at consultation.";
 
 export const hormoneOffer = {
   examPrice: 150,
@@ -84,8 +84,7 @@ export const laserOffer = {
   co2PackageConfirmed: false,
 };
 
-export const LASER_COMPLIANCE_LINE =
-  "Treatment eligibility is determined at your consultation. Results vary by individual. November offers valid through November 30, 2026.";
+export const LASER_COMPLIANCE_LINE = COMPLIANCE_LINE;
 
 /**
  * /landing/november-specials. Card prices and terms read from the offers above, so a later
@@ -120,7 +119,7 @@ export const fillerBeforeAfters = {
 };
 export const skincareGift = { value: 299, confirmed: false }; // TODO: confirm details; specials hub only
 
-export const SPECIALS_COMPLIANCE_LINE = `Offers valid November 1–30, 2026 and cannot be combined unless stated. Hormone exam $${hormoneOffer.examPrice} (regular $${hormoneOffer.regularPrice}). IV discount excludes add-ons. Vitamin injection purchases valid for one year. Treatment eligibility is determined at your consultation. Results vary.`;
+export const SPECIALS_COMPLIANCE_LINE = COMPLIANCE_LINE;
 
 /** Other before-and-after images stay hidden until written patient consent is confirmed. */
 export const beforeAfterConsentConfirmed = false;

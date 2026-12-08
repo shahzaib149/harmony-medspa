@@ -4,8 +4,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import GiftCardBonusBanner from "@/components/promotions/GiftCardBonusBanner";
 import GiftCardRequest from "@/components/gift-cards/GiftCardRequest";
-import { PhaseScope } from "@/components/promotions/noir/NoirParts";
-import { giftCardFaq } from "@/lib/data/blackFriday2026";
+import { giftCardBonusActive, giftCardBonusFaq } from "@/lib/data/giftCardBonusDecember";
 import { displayFont } from "@/lib/fonts";
 import { buildFaqPageSchema } from "@/lib/schema";
 import { openGraphFor } from "@/lib/seo/metadata";
@@ -27,7 +26,18 @@ const STEPS = [
   { title: "Your gift card is prepared", body: "We prepare your Harmony Med Spa gift card, ready to give." },
 ];
 
+type FaqItem = { question: string; answer: string };
+
+const BASE_FAQ: FaqItem[] = [
+  { question: "Is this an instant purchase?", answer: "No. This is a request. A member of our team will contact you to finalize your gift card and arrange secure payment." },
+  { question: "Will the recipient be contacted?", answer: "No. We only ever contact the person who submits the request, never the gift card recipient, so your surprise stays a surprise." },
+  { question: "Do gift cards expire?", answer: "Purchased gift cards do not expire." },
+  { question: "Can I choose a specific service?", answer: "Gift cards are issued for a dollar amount. See our services and pricing to choose an amount that fits the treatment you have in mind." },
+];
+
 export default function GiftCardsPage() {
+  // revalidate = 3600: the December bonus question drops out within an hour of Dec 31 23:59 ET.
+  const giftCardFaq: FaqItem[] = giftCardBonusActive() ? [...BASE_FAQ.slice(0, 3), giftCardBonusFaq, BASE_FAQ[3]] : BASE_FAQ;
   const faqSchema = buildFaqPageSchema(giftCardFaq);
   return (
     <main className={`${displayFont.variable} ${styles.page}`}>
@@ -35,13 +45,11 @@ export default function GiftCardsPage() {
       <SiteHeader className="site-header" />
       <div className={styles.headerSpace} />
       <GiftCardBonusBanner />
-      <PhaseScope as="box">
-        <section className={styles.hero} aria-label="Request a gift card" data-no-reveal>
-          <div className={styles.container}>
-            <GiftCardRequest />
-          </div>
-        </section>
-      </PhaseScope>
+      <section className={styles.hero} aria-label="Request a gift card" data-no-reveal>
+        <div className={styles.container}>
+          <GiftCardRequest />
+        </div>
+      </section>
 
       <section className={styles.how} aria-labelledby="gc-how">
         <div className={styles.container}>
