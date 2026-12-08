@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { ArrowRight, Gift } from "lucide-react";
 import { trackLead } from "@/lib/analytics";
 import { captureAttribution } from "@/lib/analytics/attribution";
 import { ONLINE_BOOKING_URL } from "@/lib/constants";
@@ -50,6 +51,7 @@ export default function LyraSignupForm() {
   const [smsConsent, setSmsConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
+  const [errField, setErrField] = useState<"" | "email" | "phone">("");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
@@ -66,17 +68,18 @@ export default function LyraSignupForm() {
     event.preventDefault();
     if (submitting) return;
     setError("");
+    setErrField("");
     const trimmedEmail = email.trim();
     const phoneRaw = phone.trim();
     const e164 = toE164(phoneRaw);
     const emailOk = Boolean(trimmedEmail) && validEmail(trimmedEmail);
 
     if (!trimmedEmail && !phoneRaw) return setError("Please add an email or a mobile number.");
-    if (trimmedEmail && !emailOk) { setError("Please check your email address."); emailRef.current?.focus(); return; }
-    if (phoneRaw && !e164) { setError("Please enter a 10-digit US mobile number."); phoneRef.current?.focus(); return; }
+    if (trimmedEmail && !emailOk) { setError("Please check your email address."); setErrField("email"); emailRef.current?.focus(); return; }
+    if (phoneRaw && !e164) { setError("Please enter a 10-digit US mobile number."); setErrField("phone"); phoneRef.current?.focus(); return; }
     if (!emailConsent && !smsConsent) return setError("Choose email, text, or both so we can send your reveals.");
-    if (emailConsent && !emailOk) { setError("Add your email to get email reveals."); emailRef.current?.focus(); return; }
-    if (smsConsent && !e164) { setError("Add your mobile number to get text reveals."); phoneRef.current?.focus(); return; }
+    if (emailConsent && !emailOk) { setError("Add your email to get email reveals."); setErrField("email"); emailRef.current?.focus(); return; }
+    if (smsConsent && !e164) { setError("Add your mobile number to get text reveals."); setErrField("phone"); phoneRef.current?.focus(); return; }
 
     setSubmitting(true);
     try {
@@ -105,31 +108,39 @@ export default function LyraSignupForm() {
   if (done) {
     return (
       <div className={styles.success} ref={successRef} tabIndex={-1} role="status">
-        <div className={styles.gift} aria-hidden="true">🎁</div>
+        <div className={styles.gift} aria-hidden="true"><Gift size={30} strokeWidth={1.6} /></div>
         <h2 className={styles.serif}>You’re on Harmony’s Christmas list!</h2>
         <p>Your first holiday reveal opens <strong>Monday, December 14</strong>. We’ll send it the way you chose.</p>
         <p>We’re so glad we met you at Lyra.</p>
-        <a className={styles.btn} href={ONLINE_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Consultation</a>
-        {/* /christmas opens Dec 12; point it back there then. */}
-        <div><Link className={styles.calendarLink} href="/">Explore Harmony Med Spa</Link></div>
+        <div className={styles.successActions}>
+          <a className={styles.btn} href={ONLINE_BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a Consultation</a>
+          {/* /christmas opens Dec 12; point it back there then. */}
+          <Link className={styles.calendarLink} href="/">Explore Harmony Med Spa <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
         <p className={styles.fine}>Questions? Call <a href="tel:+19419238990">(941) 923-8990</a>, Mon–Fri 9–5.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Join Harmony's holiday list">
+    <form className={styles.form} onSubmit={onSubmit} noValidate aria-label="Join Harmony's holiday list" aria-busy={submitting}>
       <h2 className={styles.serif}>Join the holiday list</h2>
       <p className={styles.hint}>Share an email or a mobile number so we can send you each day’s reveal.</p>
 
+      <div className={styles.field}>
       <label className={styles.label} htmlFor="lyra-first-name">First name <span>(optional)</span></label>
       <input className={styles.input} id="lyra-first-name" name="firstName" type="text" autoComplete="given-name" maxLength={60} value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+      </div>
 
+      <div className={styles.field}>
       <label className={styles.label} htmlFor="lyra-email">Email</label>
-      <input ref={emailRef} className={styles.input} id="lyra-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input ref={emailRef} className={styles.input} id="lyra-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={120} value={email} aria-invalid={errField === "email" || undefined} aria-describedby={errField === "email" ? "lyra-error" : undefined} onChange={(e) => setEmail(e.target.value)} />
+      </div>
 
+      <div className={styles.field}>
       <label className={styles.label} htmlFor="lyra-phone">Mobile phone</label>
-      <input ref={phoneRef} className={styles.input} id="lyra-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="(941) 555-0123" maxLength={20} value={phone} onChange={(e) => setPhone(e.target.value)} />
+      <input ref={phoneRef} className={styles.input} id="lyra-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="(941) 555-0123" maxLength={20} value={phone} aria-invalid={errField === "phone" || undefined} aria-describedby={errField === "phone" ? "lyra-error" : undefined} onChange={(e) => setPhone(e.target.value)} />
+      </div>
 
       <fieldset className={styles.fieldset}>
         <legend className={styles.legend}>What are you curious about? <span>(optional)</span></legend>
@@ -157,8 +168,10 @@ export default function LyraSignupForm() {
         <input id="lyra-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       </div>
 
-      <button className={styles.btn} type="submit" disabled={submitting}>{submitting ? "Saving…" : "Unlock the Calendar"}</button>
-      <div className={styles.err} role="alert" aria-live="polite">{error}</div>
+      <div id="lyra-error" className={styles.err} role="alert" aria-live="polite">{error}</div>
+      <button className={styles.btn} type="submit" disabled={submitting}>
+        {submitting ? <><span className={styles.spinner} aria-hidden="true" /> Saving…</> : <>Unlock the Calendar <ArrowRight size={18} aria-hidden="true" /></>}
+      </button>
 
       <p className={styles.fine}>We’ll only contact you in the ways you choose above. Your details are used only to follow up about your signup. Specials and pricing are confirmed by Harmony each day; treatments require provider approval, and eligibility is determined at consultation.</p>
     </form>
