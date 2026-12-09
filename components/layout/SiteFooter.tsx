@@ -33,7 +33,6 @@ const exploreLinks = [
 ];
 
 const treatmentLinks = [
-  { label: "Daxxify", href: "/daxxify" },
   { label: "Dermal Fillers", href: "/dermal-fillers" },
   { label: "RF Microneedling", href: "/rf-microneedling" },
   { label: "Fractional CO2 Laser", href: "/fractional-co2-laser-treatments" },

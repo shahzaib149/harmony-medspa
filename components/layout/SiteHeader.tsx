@@ -40,7 +40,6 @@ const serviceRoutes = [
   "/services",
   "/body",
   "/chemical-peels",
-  "/daxxify",
   "/dermal-fillers",
   "/facials",
   "/facials-and-peels",

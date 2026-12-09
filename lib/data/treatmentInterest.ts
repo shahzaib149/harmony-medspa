@@ -8,7 +8,6 @@
  */
 export const TREATMENT_INTEREST_OPTIONS = [
   "Injectables",
-  "Daxxify",
   "Dermal Fillers",
   "Sculptra",
   "RF Microneedling",
