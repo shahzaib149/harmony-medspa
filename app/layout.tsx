@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import AnalyticsNavigation from "@/components/AnalyticsNavigation";
 import type { Metadata } from "next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import PromotionPopup from "@/components/promotions/PromotionPopup";
+import PromotionPopupLoader from "@/components/promotions/PromotionPopupLoader";
+import { promotionPopupPhases } from "@/lib/promotions/popupConfig";
 import PhoneClickTracker from "@/components/PhoneClickTracker";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -55,7 +56,8 @@ export default function RootLayout({
         <Suspense fallback={null}><AnalyticsNavigation /></Suspense>
         <PhoneClickTracker />
         {children}
-        <PromotionPopup />
+        {/* Popup code (and its campaign data) ships only while a phase is scheduled. */}
+        {promotionPopupPhases.length > 0 ? <PromotionPopupLoader /> : null}
         <ScrollReveal />
       </body>
     </html>
