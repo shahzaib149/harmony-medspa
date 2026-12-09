@@ -20,7 +20,7 @@ const slides = [
 // The end of the line under the title types, erases and retypes through these.
 const phrases = [
   "natural-looking results",
-  "Daxxify & dermal fillers",
+  "wrinkle relaxers & fillers",
   "glowing, refreshed skin",
   "RF microneedling",
   "hormone balance",

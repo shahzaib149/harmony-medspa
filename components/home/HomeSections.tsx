@@ -16,7 +16,7 @@ import {
   WEEKDAY_HOURS_DISPLAY
 } from "@/lib/constants";
 import lounge from "@/public/images/office/october-2026/harmony-lounge-logo-wall.jpg";
-import providerAtWork from "@/public/images/office/october-2026/daxxify-treatment-sarasota.jpg";
+import providerAtWork from "@/public/images/office/october-2026/injectable-treatment-provider.jpg";
 // Storefront with the arched windows and gold sign (supplied by Hayden, Dec 2026).
 import storefront from "@/public/images/office/december-2026/harmony-storefront-arches.jpg";
 import injectables from "@/public/images/blogs/harmony-editorial/sculptra-vs-dermal-fillers-sarasota.webp";
@@ -107,7 +107,7 @@ export function HomeAbout() {
 type ServiceCategory = { title: string; kicker: string; href: string; image: StaticImageData; text: string };
 
 const serviceCategories: ServiceCategory[] = [
-  { title: "Injectables", kicker: "Daxxify · Fillers · Sculptra", href: "/injectables", image: injectables, text: "Soften lines and restore lost volume with results that still look like you." },
+  { title: "Injectables", kicker: "Wrinkle relaxers · Fillers · Sculptra", href: "/injectables", image: injectables, text: "Soften lines and restore lost volume with results that still look like you." },
   { title: "Lasers + Lights", kicker: "CO2 · IPL · Hair removal", href: "/lasers-and-lights", image: lasers, text: "Resurface, brighten and smooth your skin with laser and light treatments." },
   { title: "Facials + Peels", kicker: "Glo2Facial · Peels", href: "/facials-and-peels", image: facials, text: "Customized medical facials, the Glo2Facial and chemical peels for a fresh glow." },
   { title: "Wellness", kicker: "Hormones · Weight loss · IV", href: "/wellness", image: wellness, text: "Hormone therapy, medical weight loss and IV nutrient infusions." },
@@ -251,7 +251,7 @@ function splitPrice(price: string) {
 }
 
 const priceHighlights = [
-  { group: "Injectables", name: "Daxxify", price: priceOf("injectables", "Daxxify"), note: "", href: "/daxxify" },
+  { group: "Injectables", name: "Dermal Filler", price: priceOf("injectables", "Dermal Filler – Full Syringe"), note: "per syringe", href: "/dermal-fillers" },
   { group: "Facials", name: "Glo2Facial", price: priceOf("facials", "Glo2Facial"), note: "per treatment", href: "/glo2facials" },
   { group: "Weight loss", name: "Medical Weight Loss Program", price: "", note: "Book a Consultation", href: "/landing/medical-weight-loss" },
   { group: "Memberships", name: "Facial Membership", price: priceOf("facial-memberships", "Monthly"), note: "per month", href: "/membership" },
