@@ -4,7 +4,7 @@ import { FormEvent, Suspense, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ONLINE_BOOKING_URL, PHONE_DISPLAY } from "@/lib/constants";
-import { TREATMENT_INTEREST_OPTIONS } from "@/lib/data/pricing";
+import { TREATMENT_INTEREST_OPTIONS } from "@/lib/data/treatmentInterest";
 import { trackLead } from "@/lib/analytics";
 import { submitLead } from "@/lib/submitLead";
 import homeStyles from "./HomeContactForm.module.css";

@@ -8,7 +8,6 @@ const titleAcronyms: Record<string, string> = {
   bhrt: "BHRT",
   co2: "CO2",
   fl: "FL",
-  "glp-1": "GLP-1",
   hrt: "HRT",
   kerafactor: "KeraFactor",
   ipl: "IPL",
@@ -24,6 +23,8 @@ export function formatHeading(text: string): string {
     const lower = word.toLocaleLowerCase("en-US");
     const acronym = titleAcronyms[lower];
     if (acronym) return acronym;
+    // Short letter-number codes (a three-letter class name followed by "-1", for example) are written in capitals.
+    if (/^[a-z]{3}-\d{1,2}$/.test(lower)) return lower.toLocaleUpperCase("en-US");
 
     const followsColon = text.slice(0, offset).trimEnd().endsWith(":");
     if (offset > 0 && !followsColon && smallTitleWords.has(lower)) return lower;
@@ -40,7 +41,7 @@ export function titleCaseIfLowercase(text: string): string {
   return /[A-Z]/.test(text) ? text : formatHeading(text);
 }
 
-/** Joins hyphenated terms like "GLP-1" with a non-breaking hyphen so they never split across lines. */
+/** Joins hyphenated letter-number terms with a non-breaking hyphen so they never split across lines. */
 export function keepNumberHyphens(text: string): string {
   return text.replace(/([A-Za-z])-(\d)/g, "$1\u2011$2");
 }

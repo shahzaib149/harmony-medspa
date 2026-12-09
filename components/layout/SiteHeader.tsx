@@ -13,6 +13,8 @@ type SiteHeaderProps = {
   /** Header style variant class (site-header | team-header | contact-page-header) plus utilities. */
   className: string;
   homeHref?: string;
+  /** Marks a header item as open when the path alone can't tell (e.g. weight loss medication pages). */
+  section?: NavSection;
 };
 
 const aboutLinks: NavDropdownLink[] = [
@@ -56,10 +58,8 @@ const serviceRoutes = [
   "/peptide-therapy",
   "/rf-microneedling",
   "/sculptra",
-  "/semaglutide",
   "/skincare",
   "/skincare-products",
-  "/tirzepatide",
   "/wellness"
 ];
 
@@ -129,9 +129,9 @@ function subscribeToScroll(onChange: () => void) {
 const isPageScrolled = () => window.scrollY > 12;
 const isPageScrolledOnServer = () => false;
 
-export default function SiteHeader({ className, homeHref = "/" }: SiteHeaderProps) {
+export default function SiteHeader({ className, homeHref = "/", section: sectionOverride }: SiteHeaderProps) {
   const pathname = usePathname() ?? "";
-  const section = sectionFor(pathname);
+  const section = sectionOverride ?? sectionFor(pathname);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"about" | "patient" | null>(null);
 

@@ -253,7 +253,7 @@ function splitPrice(price: string) {
 const priceHighlights = [
   { group: "Injectables", name: "Daxxify", price: priceOf("injectables", "Daxxify"), note: "", href: "/daxxify" },
   { group: "Facials", name: "Glo2Facial", price: priceOf("facials", "Glo2Facial"), note: "per treatment", href: "/glo2facials" },
-  { group: "Weight loss", name: "Semaglutide", price: priceOf("medical-weight-loss", "Semaglutide – 1 Month"), note: "1-month program", href: "/semaglutide" },
+  { group: "Weight loss", name: "Medical Weight Loss Program", price: "", note: "Book a Consultation", href: "/landing/medical-weight-loss" },
   { group: "Memberships", name: "Facial Membership", price: priceOf("facial-memberships", "Monthly"), note: "per month", href: "/membership" },
 ];
 
@@ -269,7 +269,7 @@ export function HomePricing() {
       </div>
       <ul className={`${styles.wrap} ${styles.priceGrid}`}>
         {priceHighlights.map((item) => {
-          const { amount, unit } = splitPrice(item.price);
+          const { amount, unit } = item.price ? splitPrice(item.price) : { amount: "", unit: "" };
           return (
             <li key={item.name}>
               <Link className={styles.priceCard} href={item.href}>
@@ -278,7 +278,7 @@ export function HomePricing() {
                   <h3>{item.name}</h3>
                 </div>
                 <div className={styles.priceAmount}>
-                  <strong>{amount}</strong>
+                  {amount ? <strong>{amount}</strong> : null}
                   <span>{[unit, item.note].filter(Boolean).join(" · ")}</span>
                 </div>
               </Link>

@@ -409,10 +409,3 @@ export const SERVICE_PRICING: Record<string, ServicePricing> = {
   "/skincare": { service: "Skincare Treatments", pricingAnchor: "facials", groups: [] },
   "/wellness": { service: "Wellness", pricingAnchor: "medical-weight-loss", groups: [] },
 };
-
-/** Options for the contact form's treatment-of-interest field. */
-export const TREATMENT_INTEREST_OPTIONS = [
-  ...new Set(Object.values(SERVICE_PRICING).map((entry) => entry.service)),
-  "Memberships",
-  "Other / Not sure",
-];
