@@ -173,7 +173,7 @@ export default function LyraSignupForm() {
         {submitting ? <><span className={styles.spinner} aria-hidden="true" /> Saving…</> : <>Unlock the Calendar <ArrowRight size={18} aria-hidden="true" /></>}
       </button>
 
-      <p className={styles.fine}>We’ll only contact you in the ways you choose above. Your details are used only to follow up about your signup. Specials and pricing are confirmed by Harmony each day; treatments require provider approval, and eligibility is determined at consultation.</p>
+      <p className={styles.fine}>We’ll only contact you in the ways you choose above. Your details are used only to follow up about your signup. Specials and pricing are confirmed by Harmony each day; treatments require provider approval, and eligibility is determined at consultation. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
     </form>
   );
 }

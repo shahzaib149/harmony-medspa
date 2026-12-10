@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, Suspense, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -222,6 +223,7 @@ export default function ContactForm({ variant }: { variant: "home" | "page" | "l
             onChange={(event) => setMessage(event.target.value)}
           />
         </label>
+        <p className="m-0 text-[length:12px] leading-[1.5] text-[#666] [&_a]:underline">By submitting, you agree Harmony Med Spa may contact you by phone or text about your request. Msg &amp; data rates may apply. Reply STOP to opt out. Please don&apos;t include medical details. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
         {status === "error" ? <p className={homeStyles.error}>Something went wrong. Please try again or call us at {PHONE_DISPLAY}.</p> : null}
         <div className={homeStyles.actions}>
           <button className={homeStyles.submit} type="submit" disabled={status === "submitting"}>
@@ -246,6 +248,7 @@ export default function ContactForm({ variant }: { variant: "home" | "page" | "l
         <input type="tel" name="phone" placeholder="Enter Number *" aria-label="Phone number" value={phone} onChange={(event) => setPhone(event.target.value)} />
         {errors.phone ? <p className="form-field-error">{errors.phone}</p> : null}
         <textarea name="message" placeholder="Enter message" aria-label="Message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} />
+        <p className="m-0 text-[length:12px] leading-[1.5] text-[#666] [&_a]:underline">By submitting, you agree Harmony Med Spa may contact you by phone or text about your request. Msg &amp; data rates may apply. Reply STOP to opt out. Please don&apos;t include medical details. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
         {status === "error" ? <p className="form-error-message">Something went wrong. Please try again or call us at (941) 923-8990.</p> : null}
         <div className="form-button-row">{submitButton}</div>
       </form>
@@ -271,6 +274,7 @@ export default function ContactForm({ variant }: { variant: "home" | "page" | "l
         value={message}
         onChange={(event) => setMessage(event.target.value)}
       />
+      <p className="m-0 text-[length:12px] leading-[1.5] text-[#666] [&_a]:underline">By submitting, you agree Harmony Med Spa may contact you by phone or text about your request. Msg &amp; data rates may apply. Reply STOP to opt out. Please don&apos;t include medical details. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
       {status === "error" ? <p className="form-error-message">Something went wrong. Please try again or call us at {PHONE_DISPLAY}.</p> : null}
       <div className="form-button-row">
         {submitButton}

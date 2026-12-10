@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Clock3, Gift, HeartHandshake, MapPin, Phone, Sparkles, Star, Stethoscope } from "lucide-react";
@@ -203,7 +204,7 @@ export default function LyraEventPage() {
         </div>
         <div className={n.footerLegal}>
           <p>Holiday Glow &amp; Shop is hosted by Lyra Sarasota. Event attendance follows Lyra’s guest arrangements.</p>
-          <p>© {new Date().getFullYear()} Harmony Med Spa. This page is general information, not medical advice.</p>
+          <p>© {new Date().getFullYear()} Harmony Med Spa. This page is general information, not medical advice. <Link href="/privacy-policy">Privacy Policy</Link></p>
           <PoweredByCodeSquad className="mt-3" />
         </div>
       </footer>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowRight, BadgeCheck, CalendarDays, Clock3, MapPin, Phone, Plus, Stethoscope } from "lucide-react";
@@ -59,7 +60,7 @@ export function LandingShell({ tint, children, complianceLine = COMPLIANCE_LINE 
         </div>
         <div className={styles.footerLegal}>
           <p>{complianceLine}</p>
-          <p>© {new Date().getFullYear()} Harmony Med Spa. This page is general information, not medical advice.</p>
+          <p>© {new Date().getFullYear()} Harmony Med Spa. This page is general information, not medical advice. <Link href="/privacy-policy">Privacy Policy</Link></p>
           <PoweredByCodeSquad className="mt-3" />
         </div>
       </footer>

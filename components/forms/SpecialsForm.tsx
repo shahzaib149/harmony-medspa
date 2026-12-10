@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useRef, useState } from "react";
 import { trackLead } from "@/lib/analytics";
 import { submitLead } from "@/lib/submitLead";
@@ -109,7 +110,7 @@ export default function SpecialsForm() {
         </p>
       ) : null}
       <p className="specials-disclaimer col-[1_/_-1] m-0 text-[#555] text-[length:12px] leading-[1.45]">
-        Harmony Med Spa - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Harmony Med Spa. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. <a href="#">See terms</a>, <a href="#">See Privacy Policy</a>.
+        Harmony Med Spa - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Harmony Med Spa. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. See our <Link href="/privacy-policy">Privacy Policy</Link>.
       </p>
       <button
         className="col-[1_/_-1] justify-self-center min-w-[150px] py-[14px] px-[24px] border-0 border-t border-b border-[#d49d19] bg-[transparent] text-[#000] text-[length:16px] cursor-pointer max-[640px]:w-full"

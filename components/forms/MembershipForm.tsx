@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useRef, useState } from "react";
 import { trackLead } from "@/lib/analytics";
 import { submitLead } from "@/lib/submitLead";
@@ -142,6 +143,8 @@ export default function MembershipForm({ kind }: { kind: FormKind }) {
       {errors.email ? <span className="membership-form-error [justify-self:start] mt-[6px] mb-0 mx-0 text-[#c0392b] text-left text-[length:13px] font-normal">{errors.email}</span> : null}
       {errors.phone ? <span className="membership-form-error [justify-self:start] mt-[6px] mb-0 mx-0 text-[#c0392b] text-left text-[length:13px] font-normal">{errors.phone}</span> : null}
       {status === "error" ? <span className="membership-form-error [justify-self:start] mt-[6px] mb-0 mx-0 text-[#c0392b] text-left text-[length:13px] font-normal">Something went wrong. Please try again or call us.</span> : null}
+
+      <p className="mt-[16px]! mb-0! text-[length:12px]! leading-[1.5]! text-[#555] [&_a]:underline">By submitting, you agree Harmony Med Spa may contact you by phone or text about your request. Msg &amp; data rates may apply. Reply STOP to opt out. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
 
       <button type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending..." : "Send Request"}

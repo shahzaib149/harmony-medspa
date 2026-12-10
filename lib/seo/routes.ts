@@ -69,6 +69,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
 
   // Supporting, trust and commerce pages
   { path: "/about-us", name: "About Us", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-09-29" },
+  { path: "/privacy-policy", name: "Privacy Policy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-10", parent: "/" },
   { path: "/testimonials", name: "Testimonials", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-09-29" },
   { path: "/before-and-afters", name: "Before & After Gallery", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-08-28" },
   { path: "/membership", name: "Membership", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-10-14" },

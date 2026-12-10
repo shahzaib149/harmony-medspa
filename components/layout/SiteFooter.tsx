@@ -177,7 +177,7 @@ export default function SiteFooter() {
             <span aria-hidden="true"> · </span>
             Accessibility Statement
             <span aria-hidden="true"> · </span>
-            Privacy Policy
+            <Link href="/privacy-policy">Privacy Policy</Link>
             <span aria-hidden="true"> · </span>
             <a href="/sitemap.xml">Sitemap</a>
           </p>

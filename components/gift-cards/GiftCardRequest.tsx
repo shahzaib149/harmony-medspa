@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, LockKeyhole } from "lucide-react";
 import { trackGiftCardRequest } from "@/lib/analytics";
@@ -189,7 +190,7 @@ export default function GiftCardRequest() {
         </div>
         <div className={styles.privacy}>
           <LockKeyhole size={20} aria-hidden="true" className={styles.lock} />
-          <p>{PRIVACY}</p>
+          <p>{PRIVACY} See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
         </div>
       </div>
 

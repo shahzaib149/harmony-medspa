@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { activeHomeOffers, homeOffers, type HomeOffer } from "@/lib/home-offers";
 import { trackEvent, trackLead } from "@/lib/analytics";
@@ -73,7 +74,7 @@ function OfferForm({ offer }: { offer: HomeOffer }) {
     <label>Name<input ref={nameRef} name="name" autoComplete="name" required maxLength={120} /></label>
     <div className={styles.fields}><label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label><label>Phone<input name="phone" type="tel" autoComplete="tel" required maxLength={25} /></label></div>
     <label>Message <span>(optional)</span><textarea name="message" rows={3} maxLength={2000} /></label>
-    <p className={styles.fine}>By submitting, you ask Harmony to contact you about this enquiry. This is not a marketing subscription.</p>
+    <p className={styles.fine}>By submitting, you ask Harmony to contact you about this enquiry. This is not a marketing subscription. We may reply by email or text; msg &amp; data rates may apply; reply STOP to opt out. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
     {error && <p role="alert" className={styles.error}>{error}</p>}
     <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending enquiry…" : "Request this offer"}</button>
   </form>;

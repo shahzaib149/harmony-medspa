@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, LockKeyhole } from "lucide-react";
 import { ONLINE_BOOKING_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/constants";
@@ -217,8 +218,8 @@ export default function WeightLossForm({
           {status !== "submitting" ? <ArrowUpRight size={18} aria-hidden="true" /> : null}
         </button>
 
-        <p className={styles.privacy}><LockKeyhole size={13} aria-hidden="true" /> Your information is sent securely and used only to follow up about your request.</p>
-        <p className={styles.consent}>By submitting, you agree Harmony Med Spa may contact you by phone or text. Message and data rates may apply. Consent is not a condition of purchase.</p>
+        <p className={styles.privacy}><LockKeyhole size={13} aria-hidden="true" /> Your information is sent securely and used only to follow up about your request. Please don&apos;t include medical details.</p>
+        <p className={styles.consent}>By submitting, you agree Harmony Med Spa may contact you by phone or text. Message and data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
         {status === "error" ? <p className={styles.formError} role="alert">We couldn&apos;t send your request. Please call <a href={`tel:+1${PHONE_TEL}`}>{PHONE_DISPLAY}</a> and we&apos;ll help directly.</p> : null}
       </form>
     </div>

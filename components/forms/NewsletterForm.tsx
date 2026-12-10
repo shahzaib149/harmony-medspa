@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useRef, useState } from "react";
 import { trackLead } from "@/lib/analytics";
 import { submitLead } from "@/lib/submitLead";
@@ -107,7 +108,7 @@ export default function NewsletterForm() {
         <p className="learn-more-error text-[#c0392b]! text-[length:12px]!">Something went wrong. Please try again or call us at (941) 923-8990.</p>
       ) : null}
       <p>
-        Harmony Med Spa - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Harmony Med Spa. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. <a href="#">See terms</a>, <a href="#">See Privacy Policy</a>.
+        Harmony Med Spa - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Harmony Med Spa. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. See our <Link href="/privacy-policy">Privacy Policy</Link>.
       </p>
       <button type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? "Joining..." : "Join our Newsletter"}
