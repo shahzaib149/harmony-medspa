@@ -33,7 +33,7 @@ function activePhase(): PromotionPopupPhase | null {
 function dismissed(id: string) { try { return sessionStorage.getItem(dismissKey(id)) === "1"; } catch { return false; } }
 function rememberDismissed(id: string) { try { sessionStorage.setItem(dismissKey(id), "1"); } catch { /* may show again */ } }
 
-/** Config-driven promotion popup (Black Friday 2026). One dismissal per phase, per session. */
+/** Config-driven promotion popup (12 Days of Christmas 2026). One dismissal per phase, per session. */
 export default function PromotionPopup() {
   const pathname = usePathname() ?? "";
   if (popupExcluded(pathname)) return null;
@@ -48,9 +48,25 @@ function PromotionDialog({ pathname }: { pathname: string }) {
     // Google Ads visitors land on a page that already shows the offer; never cover it.
     if (isAdVisitorNow()) return;
     const current = activePhase();
-    if (!current || dismissed(current.id)) return;
-    const timer = window.setTimeout(() => setPhase(current), 700);
-    return () => window.clearTimeout(timer);
+    if (!current) return;
+    let cancelled = false;
+    let timer = 0;
+    const show = (next: PromotionPopupPhase) => {
+      if (cancelled || dismissed(next.id)) return;
+      timer = window.setTimeout(() => setPhase(next), 700);
+    };
+    if (!current.xmasLive) show(current);
+    else {
+      // Today's title comes from the server, so no future day ever ships in this bundle.
+      fetch("/api/xmas/today")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((today: { phase?: string; day?: number; title?: string } | null) => {
+          if (!today || today.phase !== "open" || !today.day || !today.title) return;
+          show({ ...current, id: `xmas-2026-d${String(today.day).padStart(2, "0")}`, title: `Day ${today.day} is open: ${today.title}` });
+        })
+        .catch(() => { /* no popup */ });
+    }
+    return () => { cancelled = true; window.clearTimeout(timer); };
   }, [pathname]);
 
   useEffect(() => {
@@ -78,7 +94,7 @@ function PromotionDialog({ pathname }: { pathname: string }) {
     >
       <div className={styles.layout}>
         <div className={styles.photo}>
-          <OfferImage slot="provider" sizes="(max-width: 760px) 1px, 320px" label="Black Friday" className={styles.photoInner} />
+          <OfferImage slot={phase.image ?? "provider"} sizes="(max-width: 760px) 1px, 320px" className={styles.photoInner} />
         </div>
         <div className={`${styles.body} ${noir.grain}`}>
           <button type="button" className={styles.close} onClick={close} aria-label="Close">

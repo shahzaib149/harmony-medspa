@@ -214,6 +214,13 @@ export function trackGiftCardRequest(response: SuccessfulLeadResponse, amount: n
   if (validMeasurementId) trackingRuntime()?.event("generate_lead", { send_to: validMeasurementId, value, currency: "USD", lead_type: "gift_card" });
 }
 
+/** A 12 Days Christmas list signup Make acknowledged. GA4 only: a signup is not a lead, so no Ads conversion. */
+export function trackXmasSignup(response: SuccessfulLeadResponse, parameters: Record<string, string> = {}) {
+  if (!response || !response.ok || !confirmed.has(response) || tracked.has(response)) return;
+  tracked.add(response);
+  if (validMeasurementId) trackingRuntime()?.event("xmas_signup", { ...parameters, send_to: validMeasurementId });
+}
+
 export function googleTagBootstrap() {
   return '(' + initializeAnalytics.toString() + ')(' + JSON.stringify({
     measurement: validMeasurementId, conversion: validConversionId,

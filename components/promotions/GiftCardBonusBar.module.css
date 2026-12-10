@@ -1,0 +1,19 @@
+.bar {
+  position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 16px;
+  padding: 8px 52px 8px 16px; background: #4a0812; color: #f8ecd6;
+  border-top: 1px solid #c9a24a; font-size: 14px; line-height: 1.35; text-align: center;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.text { margin: 0; }
+.cta {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: #c9a24a; color: #2a0a10; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.cta:focus-visible, .close:focus-visible { outline: 3px solid #e8cf8a; outline-offset: 2px; }
+.close {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: transparent; border: 0; color: inherit; cursor: pointer;
+}
+@media (max-width: 600px) { .bar { font-size: 13px; } }

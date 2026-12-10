@@ -42,6 +42,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/services", name: "Services", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-09-29" },
   { path: "/contact-us", name: "Contact Us", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-10-14" },
   { path: "/gift-cards", name: "Gift Cards", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-11-19", parent: "/" },
+  { path: "/christmas", name: "12 Days of Christmas", priority: 0.6, changeFrequency: "daily", lastModified: "2026-12-11", parent: "/" },
 
   // Treatment pages
   { path: "/semaglutide", name: "Semaglutide", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment", parent: "/medical-weight-loss" },

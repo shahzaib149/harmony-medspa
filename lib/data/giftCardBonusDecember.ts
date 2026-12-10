@@ -28,7 +28,7 @@ export const giftCardBonusCopy = {
   title: "Give a gift card, get a 10% bonus",
   sub: "Gift card purchases over $100 receive a 10% bonus through December 31.",
   smallPrint:
-    "December 1–31, 2026, on gift card purchases over $100. The bonus is for regular-priced services and skincare and can't be combined with other promotions. Purchased gift card funds never expire.",
+    "Gift cards over $100 purchased December 1–31, 2026 receive complimentary bonus credit equal to 10% of the purchase amount. Purchased gift-card funds never expire. Bonus credit is promotional, subject to separately disclosed redemption terms, valid for regular-priced services and skincare only, and cannot be combined with other promotional discounts. Gift cards cannot be used to purchase gift cards.",
   minimumNote: "Gift card purchases over $100 receive a 10% bonus through December 31.",
 } as const;
 
