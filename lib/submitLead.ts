@@ -33,7 +33,13 @@ export type LeadFields = {
   message?: string;
   source: string;
   treatmentInterest?: string;
+  /** Optional consent keys (additive). Only sent when set, so other forms' payloads are unchanged. */
+  emailConsent?: boolean;
+  smsConsent?: boolean;
+  consentTextVersion?: string;
 };
+
+export const CONSENT_TEXT_VERSION = "site-2026-12-v1";
 
 export function formatUsPhoneE164(value: string) {
   const digits = value.replace(/\D/g, "");
@@ -63,7 +69,10 @@ export async function submitLead(fields: LeadFields) {
       "Page URL": window.location.href,
       "Lead Created At": new Date().toISOString(),
       "Email Sent Status": "Pending",
-      "SMS Sent Status": "Pending"
+      "SMS Sent Status": "Pending",
+      ...(fields.emailConsent === undefined ? {} : { "Email Consent": fields.emailConsent }),
+      ...(fields.smsConsent === undefined ? {} : { "SMS Consent": fields.smsConsent }),
+      ...(fields.consentTextVersion ? { "Consent Text Version": fields.consentTextVersion } : {})
     })
   });
 

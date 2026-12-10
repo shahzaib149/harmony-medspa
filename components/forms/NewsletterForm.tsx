@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useRef, useState } from "react";
 import { trackLead } from "@/lib/analytics";
-import { submitLead } from "@/lib/submitLead";
+import { CONSENT_TEXT_VERSION, submitLead } from "@/lib/submitLead";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,6 +14,7 @@ export default function NewsletterForm() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [smsOptIn, setSmsOptIn] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
@@ -34,6 +35,11 @@ export default function NewsletterForm() {
       return;
     }
 
+    if (smsOptIn && phone.replace(/\D/g, "").length < 10) {
+      setEmailError("Enter your mobile number to get texts, or untick the text box.");
+      return;
+    }
+
     setEmailError("");
     submitting.current = true;
     setStatus("submitting");
@@ -42,10 +48,13 @@ export default function NewsletterForm() {
       const response = await submitLead({
         name: `${firstName.trim()} ${lastName.trim()}`.trim(),
         email,
-        phone,
+        phone: smsOptIn ? phone : "",
         message: "Newsletter opt-in",
         source: "Newsletter Signup Form",
-        treatmentInterest: "Newsletter"
+        treatmentInterest: "Newsletter",
+        emailConsent: true,
+        smsConsent: smsOptIn,
+        consentTextVersion: CONSENT_TEXT_VERSION
       });
       trackLead(response);
 
@@ -53,6 +62,7 @@ export default function NewsletterForm() {
       setLastName("");
       setEmail("");
       setPhone("");
+      setSmsOptIn(false);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -88,7 +98,7 @@ export default function NewsletterForm() {
         <input type="email" name="email" value={email} onChange={(event) => setEmail(event.target.value)} />
       </label>
       <label>
-        <span>SMS Phone Number</span>
+        <span>Mobile Number (for texts)</span>
         <div className="learn-more-phone-input grid grid-cols-[55px_1fr] [&_select]:[border-right:0] [&_select]:pl-[8px]">
           <select name="country" aria-label="Country code" defaultValue="US">
             <option value="US">US</option>
@@ -103,12 +113,16 @@ export default function NewsletterForm() {
           />
         </div>
       </label>
+      <label className="flex! flex-row! items-start gap-[8px]! font-normal! [&_input]:h-[16px]! [&_input]:w-[16px]! [&_input]:mt-[2px] [&_input]:shrink-0 [&_input]:p-0!">
+        <input type="checkbox" name="smsOptIn" checked={smsOptIn} onChange={(event) => setSmsOptIn(event.target.checked)} />
+        <span className="font-normal!">Text me Harmony offers and updates (optional)</span>
+      </label>
       {emailError ? <p className="learn-more-error text-[#c0392b]! text-[length:12px]!">{emailError}</p> : null}
       {status === "error" ? (
         <p className="learn-more-error text-[#c0392b]! text-[length:12px]!">Something went wrong. Please try again or call us at (941) 923-8990.</p>
       ) : null}
       <p>
-        Harmony Med Spa - By providing your phone number, you agree to receive promotional and marketing messages, notifications, and customer service communications from Harmony Med Spa. Message and data rates may apply. Consent is not a condition of purchase. Message frequency varies. Text HELP for help. Text STOP to cancel. See our <Link href="/privacy-policy">Privacy Policy</Link>.
+        By checking the box, you agree to receive recurring marketing texts from Harmony Med Spa at the number above. Message frequency varies. Msg &amp; data rates may apply. Consent is not a condition of purchase. Reply HELP for help, STOP to opt out. We&apos;ll email you offers and updates; unsubscribe anytime. See our <Link href="/privacy-policy">Privacy Policy</Link>.
       </p>
       <button type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? "Joining..." : "Join our Newsletter"}
