@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:analytics": "node scripts/check-analytics.mjs",
-    "test:analytics": "node scripts/test-analytics.mjs"
+    "test:analytics": "node scripts/test-analytics.mjs",
+    "test:xmas": "node --experimental-strip-types --no-warnings --import ./tests/xmas/loader.mjs --test tests/xmas/date-gate.test.ts"
   },
   "dependencies": {
     "lucide-react": "0.468.0",

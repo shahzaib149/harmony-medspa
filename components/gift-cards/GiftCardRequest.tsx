@@ -249,9 +249,9 @@ export default function GiftCardRequest() {
               {bonusActive ? (
                 <div id="gc-calc" className={styles.calc} aria-live="polite">
                   {validAmount && amount > GIFT_CARD_BONUS_OVER ? (
-                    <p className={styles.calcLine}>You&apos;ll receive a <strong>{formatUsd(shownBonus)}</strong> bonus.</p>
+                    <p className={styles.calcLine}>You pay <strong>{formatUsd(amount)}</strong>. The card holds {formatUsd(amount)} that never expires, plus <strong>{formatUsd(shownBonus)}</strong> promotional bonus credit.</p>
                   ) : (
-                    <p className={styles.calcLine}>{giftCardBonusCopy.minimumNote}</p>
+                    <p className={styles.calcLine}>{validAmount ? "No bonus at this amount. " : ""}{giftCardBonusCopy.minimumNote}</p>
                   )}
                   <p className={styles.calcSmall}>{giftCardBonusCopy.smallPrint}</p>
                 </div>

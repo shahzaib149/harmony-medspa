@@ -34,6 +34,8 @@ export const ONLINE_BOOKING_URL =
 export const CONTACT_WEBHOOK_URL = "https://hook.us2.make.com/mj8bga3ohgj6l7l0fe35f1mqktlfob7a";
 // Lyra Event Signup (Dec 2026), Make scenario 7355260. Set in Vercel/.env.local; never Speed to Lead.
 export const LYRA_EVENT_WEBHOOK_URL = process.env.NEXT_PUBLIC_LYRA_EVENT_WEBHOOK_URL?.trim() || "";
+// 12 Days of Christmas signup (Dec 2026), Make scenario 7386262 "12 Days Signup 2026". Set in Vercel; never Speed to Lead.
+export const XMAS_SIGNUP_WEBHOOK_URL = process.env.NEXT_PUBLIC_XMAS_SIGNUP_WEBHOOK_URL?.trim() || "";
 // Gift Card Request (2026), Make scenario 7108868. Separate from Speed to Lead on purpose.
 export const GIFT_CARD_WEBHOOK_URL = "https://hook.us2.make.com/w8rmwb84i1vzhsyoddp4irogwkc26uoy";
 

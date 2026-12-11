@@ -1,6 +1,6 @@
 import { attributionFields, referrerSource } from "./analytics/attribution";
 import { confirmLeadResponse } from "./analytics";
-import { CONTACT_WEBHOOK_URL, GIFT_CARD_WEBHOOK_URL, LYRA_EVENT_WEBHOOK_URL } from "@/lib/constants";
+import { CONTACT_WEBHOOK_URL, GIFT_CARD_WEBHOOK_URL, LYRA_EVENT_WEBHOOK_URL, XMAS_SIGNUP_WEBHOOK_URL } from "@/lib/constants";
 
 /**
  * Lyra event signups (Dec 2026) go to their own Make scenario, never Speed to Lead.
@@ -21,6 +21,25 @@ export async function submitLyraSignup(payload: Record<string, unknown>) {
       "UTM Content": a["UTM Content"], "UTM Term": a["UTM Term"], "UTM Ad Group": a["UTM Ad Group"], GCLID: a.GCLID,
       "Page URL": window.location.href, "Landing URL": window.location.href,
       referrerSource: referrerSource(),
+    }),
+  });
+  return confirmLeadResponse(response);
+}
+
+/**
+ * 12 Days of Christmas list signups go to their own Make scenario (Christmas List 2026 table),
+ * never Speed to Lead: a signup is not a lead.
+ */
+export async function submitXmasSignup(payload: Record<string, unknown>) {
+  if (!XMAS_SIGNUP_WEBHOOK_URL) throw new Error("Christmas list signup endpoint is not configured");
+  const a = attributionFields();
+  const response = await fetch(XMAS_SIGNUP_WEBHOOK_URL, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...payload,
+      "UTM Source": a["UTM Source"], "UTM Medium": a["UTM Medium"], "UTM Campaign": a["UTM Campaign"],
+      "UTM Content": a["UTM Content"], "UTM Term": a["UTM Term"], GCLID: a.GCLID,
+      "Page URL": window.location.href, referrerSource: referrerSource(),
     }),
   });
   return confirmLeadResponse(response);
