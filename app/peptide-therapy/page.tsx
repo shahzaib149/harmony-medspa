@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Peptide Therapy in Sarasota, FL",
   description:
-    "Peptide therapy at Harmony Med Spa in Sarasota, FL, with a plan built around your goals by our providers. Request personalized pricing or book online.",
+    "Peptide therapy at Harmony Med Spa in Sarasota, FL: AOD 9604, BPC-157, CJC-1295/Ipamorelin, GHK-Cu, PT-141, Sermorelin, and Thymosin Alpha-1, with prices. Book online.",
   alternates: { canonical: "/peptide-therapy" },
   openGraph: openGraphFor("/peptide-therapy"),
 };
@@ -14,6 +14,7 @@ import HeroMedia from "@/components/layout/HeroMedia";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ServicePricing from "@/components/pricing/ServicePricing";
 import { ONLINE_BOOKING_URL } from "@/lib/constants";
+import { PEPTIDES, PEPTIDE_DISCLAIMER, PEPTIDE_PRICING_FOOTNOTE, priceOf } from "@/lib/data/pricing";
 import faqData from "@/Images/Services/Peptide/peptide_therapy_faqs.json";
 import PeptideFaqAccordion from "./PeptideFaqAccordion";
 import RouteSchema from "@/components/seo/RouteSchema";
@@ -26,8 +27,6 @@ const benefits = [
   "Support for healthy aging goals",
   "A personalized wellness plan based on your goals and provider recommendations"
 ];
-
-const peptideMenu = ["AOD 9604", "BPC-157", "CJC-1295/Ipamorelin", "GHK-Cu", "PT-141", "Sermorelin", "Thymosin Alpha-1"];
 
 export default function PeptideTherapyPage() {
   return (
@@ -86,11 +85,31 @@ export default function PeptideTherapyPage() {
             </ul>
 
             <h2 className="mt-0 mb-[20px] text-[#ebb35a] text-[length:29px] leading-[1.1] font-thin max-[720px]:text-[length:25px]">Peptide Therapy Menu</h2>
-            <ul className="mt-0 mb-[34px] pl-[30px]">
-              {peptideMenu.map((peptide) => (
-                <li key={peptide}>{peptide}</li>
+            <div className="grid grid-cols-2 gap-[18px] max-[720px]:grid-cols-1">
+              {PEPTIDES.map((peptide) => (
+                <article key={peptide.name} className="min-w-0 rounded-[14px] border border-[#ece0c8] bg-[#fbf7ef] p-[22px]">
+                  <h3 className="m-0 wrap-anywhere text-[length:22px] leading-[1.2] font-medium text-[#ebb35a]">
+                    {peptide.name}
+                  </h3>
+                  <p className="mt-[8px] mb-[12px] flex flex-wrap items-baseline gap-x-[10px] text-[length:16px] leading-[1.4]">
+                    <strong className="text-[length:20px] text-[#3a342b]">{priceOf("peptide-therapy", peptide.priceItem)}</strong>
+                    <span>{peptide.duration}</span>
+                  </p>
+                  <ul className="m-0 list-disc pl-[20px] text-[length:16px] leading-[1.5]">
+                    {peptide.benefits.map((benefit) => (
+                      <li key={benefit}>{benefit}</li>
+                    ))}
+                  </ul>
+                </article>
               ))}
-            </ul>
+            </div>
+            <div className="mt-[16px] space-y-[4px] text-[length:14px] leading-[1.5] italic">
+              <p className="my-0">{PEPTIDE_PRICING_FOOTNOTE}</p>
+              <p className="my-0">{PEPTIDE_DISCLAIMER}</p>
+            </div>
+            <Link href="/pricing#peptide-therapy" className="mt-[12px] inline-block text-[length:16px] font-medium text-[#79591f] underline underline-offset-4">
+              See all Harmony Med Spa treatment pricing
+            </Link>
           </section>
 
           <Image

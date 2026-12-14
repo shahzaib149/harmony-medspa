@@ -37,7 +37,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   // Core and primary revenue pages
   { path: "/medical-weight-loss", name: "Medical Weight Loss", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment" },
   { path: "/injectables", name: "Injectables", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "category" },
-  { path: "/pricing", name: "Pricing", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-10-14", parent: "/" },
+  { path: "/pricing", name: "Pricing", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-14", parent: "/" },
   { path: "/our-team", name: "Our Team", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-09-29" },
   { path: "/services", name: "Services", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-09-29" },
   { path: "/contact-us", name: "Contact Us", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-10-14" },
@@ -48,7 +48,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/semaglutide", name: "Semaglutide", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment", parent: "/medical-weight-loss" },
   { path: "/tirzepatide", name: "Tirzepatide", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment", parent: "/medical-weight-loss" },
   { path: "/hormone-replacement-therapy", name: "Hormone Replacement Therapy", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment" },
-  { path: "/peptide-therapy", name: "Peptide Therapy", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment" },
+  { path: "/peptide-therapy", name: "Peptide Therapy", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-14", schema: "treatment" },
   { path: "/iv-therapy", name: "IV Therapy", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment" },
   { path: "/sculptra", name: "Sculptra", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment" },
   { path: "/dermal-fillers", name: "Dermal Fillers", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-10-14", schema: "treatment" },

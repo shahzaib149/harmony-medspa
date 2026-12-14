@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: "Med Spa Pricing in Sarasota, FL",
   description:
-    "Explore Harmony Med Spa pricing in Sarasota, FL: injectables, medical weight loss, hormone therapy, RF microneedling, CO2 laser, facials, IV therapy, and memberships. View treatment costs and book online.",
+    "Explore Harmony Med Spa pricing in Sarasota, FL: injectables, medical weight loss, hormone therapy, peptide therapy, RF microneedling, CO2 laser, facials, IV therapy, and memberships. View treatment costs and book online.",
   alternates: { canonical: "/pricing" },
   openGraph: openGraphFor("/pricing"),
 };
@@ -78,7 +78,7 @@ export default function PricingPage() {
           </p>
           <p className="mt-0 mb-[18px]">
             Explore our pricing for injectable treatments, medical weight loss, hormone
-            optimization, advanced skin resurfacing, IV therapy, facials, and memberships.
+            optimization, peptide therapy, advanced skin resurfacing, IV therapy, facials, and memberships.
           </p>
           <p className="mt-0 mb-[18px]">
             Our Sarasota medical spa, located in Gulf Gate, offers a variety of treatments designed

@@ -1,13 +1,16 @@
 // Single source of truth for published treatment pricing shown on /pricing, on individual
 // service pages and on /membership. Prices are plain text so Google can index them; never
 // ship a price here that the clinic has not approved. Values below are from the 2026 Harmony
-// Med Spa Price Menu and 2026 Clinical IV Therapy Menu.
+// Med Spa Price Menu, 2026 Clinical IV Therapy Menu, and 2026 Peptide Therapy Menu.
 //
 // `needsConfirmation: true` marks a figure the clinic flagged as differing between source
 // materials. It is never shown to patients and is left out of structured data; get sign-off
 // before publishing, then remove the flag.
 
 export const PRICING_PATH = "/pricing";
+
+export const PEPTIDE_PRICING_FOOTNOTE = "Pricing reflects Level 1 rates. Subject to change.";
+export const PEPTIDE_DISCLAIMER = "Individual results vary. A medical consultation is required to determine candidacy.";
 
 export type PriceItem = {
   name: string;
@@ -78,6 +81,24 @@ export const PRICING_CATEGORIES: PriceCategory[] = [
       { name: "Pre-Treatment Labs", price: "$265.20", note: "Or use insurance" },
       { name: "Post-Treatment Labs", price: "$163.20", note: "Or use insurance" },
     ],
+  },
+  {
+    id: "peptide-therapy",
+    title: "Peptide Therapy",
+    blurb:
+      "Provider-guided peptide therapy for recovery, vitality, body composition, and healthy aging in Sarasota, FL.",
+    serviceHref: "/peptide-therapy",
+    serviceLinkText: "Learn about peptide therapy in Sarasota",
+    items: [
+      { name: "AOD 9604 – 3 Months", price: "$399" },
+      { name: "BPC-157 – 1 Month", price: "$275" },
+      { name: "CJC-1295/Ipamorelin – 1 Month", price: "$250" },
+      { name: "GHK-Cu – 1 Month", price: "$275" },
+      { name: "PT-141 – 1 Month", price: "$199" },
+      { name: "Sermorelin – 1 Month", price: "$225" },
+      { name: "Thymosin Alpha-1 – 3 Months", price: "$299" },
+    ],
+    footnote: PEPTIDE_PRICING_FOOTNOTE,
   },
   {
     id: "rf-microneedling",
@@ -180,6 +201,93 @@ export const PRICING_CATEGORIES: PriceCategory[] = [
       { name: "VIP Membership", price: "$159 / month" },
       { name: "VIP Elite Membership", price: "$259 / month" },
       { name: "VIP Ultimate Membership", price: "$349 / month" },
+    ],
+  },
+];
+
+export type Peptide = {
+  name: string;
+  priceItem: string;
+  duration: string;
+  benefits: string[];
+};
+
+export const PEPTIDES: Peptide[] = [
+  {
+    name: "AOD 9604",
+    priceItem: "AOD 9604 – 3 Months",
+    duration: "3 Months",
+    benefits: [
+      "Supports fat metabolism",
+      "May help preserve lean muscle",
+      "Supports joint health",
+      "Promotes overall vitality",
+    ],
+  },
+  {
+    name: "BPC-157",
+    priceItem: "BPC-157 – 1 Month",
+    duration: "1 Month",
+    benefits: [
+      "Supports tissue recovery",
+      "May support a healthy inflammatory response",
+      "Promotes gut health",
+      "Supports recovery after injury",
+    ],
+  },
+  {
+    name: "CJC-1295/Ipamorelin",
+    priceItem: "CJC-1295/Ipamorelin – 1 Month",
+    duration: "1 Month",
+    benefits: [
+      "Supports growth hormone release",
+      "Supports body composition",
+      "Supports recovery",
+      "Supports lean muscle development",
+    ],
+  },
+  {
+    name: "GHK-Cu",
+    priceItem: "GHK-Cu – 1 Month",
+    duration: "1 Month",
+    benefits: [
+      "Supports collagen production",
+      "Promotes skin health",
+      "Supports hair health",
+      "Supports tissue repair",
+    ],
+  },
+  {
+    name: "PT-141",
+    priceItem: "PT-141 – 1 Month",
+    duration: "1 Month",
+    benefits: [
+      "Supports sexual wellness",
+      "Supports libido",
+      "Supports intimacy",
+      "Supports overall vitality",
+    ],
+  },
+  {
+    name: "Sermorelin",
+    priceItem: "Sermorelin – 1 Month",
+    duration: "1 Month",
+    benefits: [
+      "Supports natural hormone balance",
+      "Supports energy and vitality",
+      "Supports sleep quality",
+      "Supports muscle tone",
+    ],
+  },
+  {
+    name: "Thymosin Alpha-1",
+    priceItem: "Thymosin Alpha-1 – 3 Months",
+    duration: "3 Months",
+    benefits: [
+      "Supports immune system function",
+      "Supports recovery and resilience",
+      "Supports overall wellness",
+      "Promotes healthy aging",
     ],
   },
 ];
@@ -403,7 +511,11 @@ export const SERVICE_PRICING: Record<string, ServicePricing> = {
   },
   "/laser-hair-removal": { service: "Laser Hair Removal", groups: [] },
   "/ipl-photofacial": { service: "IPL Photofacial", groups: [] },
-  "/peptide-therapy": { service: "Peptide Therapy", groups: [] },
+  "/peptide-therapy": {
+    service: "Peptide Therapy",
+    pricingAnchor: "peptide-therapy",
+    groups: [pick("peptide-therapy")],
+  },
   "/hair-restoration": { service: "Hair Restoration", groups: [] },
   "/body": { service: "Body Treatments", groups: [] },
   "/skincare": { service: "Skincare Treatments", pricingAnchor: "facials", groups: [] },
