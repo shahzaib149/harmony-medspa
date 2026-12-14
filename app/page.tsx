@@ -28,7 +28,7 @@ export default function Home() {
       <SiteHeader className="site-header" homeHref="#home" />
 
       <HomeHero />
-      <GiftCardBonusBanner />
+      <GiftCardBonusBanner showChristmasLink />
       <PromotionBanner />
       <HomeOfferBand />
       <HomeAbout />

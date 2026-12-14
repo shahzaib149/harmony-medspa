@@ -10,7 +10,7 @@ import { useGiftCardBonusActive } from "@/lib/promotions/useGiftCardBonusActive"
 import styles from "./GiftCardBonusBanner.module.css";
 
 /** December 2026 gift card bonus band. Renders nothing outside Dec 1–31 2026 (ET). */
-export default function GiftCardBonusBanner({ id }: { id?: string }) {
+export default function GiftCardBonusBanner({ id, showChristmasLink }: { id?: string; showChristmasLink?: boolean }) {
   const active = useGiftCardBonusActive();
   if (!active) return null;
   return (
@@ -25,6 +25,9 @@ export default function GiftCardBonusBanner({ id }: { id?: string }) {
             <p className={styles.sub}>{giftCardBonusCopy.sub}</p>
             <div className={styles.actions}>
               <Link href="/gift-cards#request" className={noir.btnPrimary}>Request a Gift Card <ArrowRight size={17} aria-hidden="true" /></Link>
+              {showChristmasLink && (
+                <Link href="/christmas" className={noir.btnSecondary}>12 Days of Christmas <ArrowRight size={17} aria-hidden="true" /></Link>
+              )}
             </div>
           </div>
           <div className={styles.art}>

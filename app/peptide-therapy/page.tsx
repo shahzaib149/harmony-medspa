@@ -12,7 +12,6 @@ import { Search } from "lucide-react";
 import SiteHeader from "@/components/layout/SiteHeader";
 import HeroMedia from "@/components/layout/HeroMedia";
 import SiteFooter from "@/components/layout/SiteFooter";
-import ServicePricing from "@/components/pricing/ServicePricing";
 import { ONLINE_BOOKING_URL } from "@/lib/constants";
 import { PEPTIDES, PEPTIDE_DISCLAIMER, PEPTIDE_PRICING_FOOTNOTE, priceOf } from "@/lib/data/pricing";
 import faqData from "@/Images/Services/Peptide/peptide_therapy_faqs.json";
@@ -176,8 +175,6 @@ export default function PeptideTherapyPage() {
           </Link>
         </aside>
       </section>
-
-      <ServicePricing path="/peptide-therapy" />
 
       <SiteFooter />
     </main>
