@@ -17,6 +17,7 @@ const SOLD_OUT: Record<"A" | "B" | "C" | "D", boolean> = { A: false, B: false, C
 
 const WEEKEND_NOTICE = "We're closed this weekend. Our team will contact you Monday, Dec 21.";
 const CHRISTMAS_NOTICE = "We're closed Christmas Day. Our team will contact you Monday, Dec 28.";
+const CHRISTMAS_EVE_NOTICE = "We're open 9 AM–12 PM on Christmas Eve and closed Christmas Day. Requests sent after noon are answered Monday, Dec 28.";
 const SUCCESS = "Request received! This isn't a booking yet. Our team will contact you during office hours.";
 
 type OfferData = Omit<OfferView, "day" | "date" | "weekday" | "successMessage" | "finePrint">;
@@ -64,7 +65,7 @@ const OFFERS: Record<number, OfferData> = {
     notes: ["One travel-size gift: skinbetter science Even Tone Correcting Serum, skinbetter science Alto Advanced Defense, or Revision Brightening Facial Wash.", "While supplies last, no substitutions."] },
   11: { title: "Signature Facial Trio", subtitle: "Three facials", treatmentInterest: "Facials", kind: "fixed",
     options: [{ value: "Signature Facial Trio", label: "Signature Facial Trio", regular: 290.70, nonmember: 249, member: 229 }],
-    notes: ["Cannot replace a membership-included facial."] },
+    notes: ["Cannot replace a membership-included facial."], closedNotice: CHRISTMAS_EVE_NOTICE },
   12: { title: "Fractional CO2, Face ×3", subtitle: "Christmas Day grand finale", treatmentInterest: "Fractional CO2 Laser", kind: "fixed",
     optionsHeading: "Upgrade options (same savings)",
     options: [
@@ -80,6 +81,7 @@ const finePrintFor = (day: number) =>
   `Request window: December ${decDate(day)} only, until 11:59 PM ET. This is a request, not a purchase; our team confirms price, availability and eligibility. Purchased promotional services and packages are valid for 365 days from purchase. Complimentary items while supplies last, subject to availability and provider suitability. Cannot be combined with other offers. Provider determines treatment eligibility.`;
 
 function successFor(day: number) {
+  if (day === 11) return `Request received! This isn't a booking yet. ${CHRISTMAS_EVE_NOTICE}`;
   if (day === 12) return `Request received! This isn't a booking yet. ${CHRISTMAS_NOTICE}`;
   if (day === 6 || day === 7) return `Request received! This isn't a booking yet. ${WEEKEND_NOTICE}`;
   return SUCCESS;
