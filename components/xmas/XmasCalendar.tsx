@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics";
 import { PHONE_DISPLAY } from "@/lib/constants";
+import { HOLIDAY_HOURS_TEXT } from "@/lib/data/holidayHours";
 import { formatUsPhoneE164, submitLeadPayload } from "@/lib/submitLead";
 import type { CalendarView, DoorView, OfferView } from "@/lib/xmas/types";
 import styles from "./Xmas.module.css";
@@ -292,6 +293,7 @@ function RequestForm({ offer, preview, area, option, setOption, bundle, setBundl
       <div className={styles.err} role="alert" aria-live="polite">{error}</div>
       <button className={styles.btn} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send my request"}</button>
       <p className={styles.note}>This is a request, not a purchase. Our team will confirm price, availability and eligibility{offer.closedNotice ? `. ${offer.closedNotice}` : " during office hours."}</p>
+      <p className={styles.note}><strong>Holiday hours:</strong> {HOLIDAY_HOURS_TEXT}. Regular hours Mon–Fri 9 AM–5 PM.</p>
     </form>
   );
 }

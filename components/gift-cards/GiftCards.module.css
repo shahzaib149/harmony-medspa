@@ -177,6 +177,8 @@
 .formError { margin: 0; color: #B3261E; font-size: 14px; }
 .formError a { color: var(--gold-deep); }
 .note { margin: 0; color: var(--ink-2); font-size: 14px; text-align: center; }
+.panel .holidayHours { margin: 0; padding: 10px 14px; border-left: 3px solid var(--gold-deep); border-radius: 8px; background: rgba(201, 168, 106, 0.1); color: var(--ink-2); font-size: 14px; text-align: left; }
+.panel .holidayHours strong { color: var(--ink); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .success { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 18px 4px; }

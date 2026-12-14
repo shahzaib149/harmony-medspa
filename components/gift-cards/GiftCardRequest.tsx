@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Check, LockKeyhole } from "lucide-react";
 import { trackGiftCardRequest } from "@/lib/analytics";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/constants";
 import { GIFT_CARD_BONUS_OVER, giftCardBonusCopy, giftCardBonusFor } from "@/lib/data/giftCardBonusDecember";
+import { HOLIDAY_HOURS_TEXT, HOLIDAY_REPLY_NOTE, holidayHoursActive } from "@/lib/data/holidayHours";
 import { useGiftCardBonusActive } from "@/lib/promotions/useGiftCardBonusActive";
 import { clientBlackFridayPhase } from "@/lib/promotions/blackFriday";
 import { formatUsPhoneE164, submitGiftCardRequest } from "@/lib/submitLead";
@@ -26,6 +27,12 @@ type Draft = {
 };
 type FieldKey = Exclude<keyof Draft, "method"> | "method";
 const EMPTY: Draft = { rFirst: "", rLast: "", rEmail: "", rPhone: "", pFirst: "", pLast: "", pEmail: "", pPhone: "", amount: "", method: "" };
+
+function HolidayHoursNote() {
+  const active = useSyncExternalStore(() => () => {}, () => holidayHoursActive(), () => holidayHoursActive());
+  if (!active) return null;
+  return <p className={styles.holidayHours}><strong>Holiday hours:</strong> {HOLIDAY_HOURS_TEXT}. {HOLIDAY_REPLY_NOTE}</p>;
+}
 
 function validUsPhone(value: string) {
   const digits = value.replace(/\D/g, "");
@@ -203,6 +210,7 @@ export default function GiftCardRequest() {
               <p>We&apos;ll contact you by {done.method === "SMS" ? "text message" : "phone call"} to finalize your {formatUsd(done.amount)} gift card and arrange secure payment.</p>
               <p className={styles.successPrivacy}>We&apos;ll only ever contact you, never the gift recipient, so your surprise stays a surprise.</p>
               {done.bonus > 0 ? <p className={styles.successBonus}>December bonus: you&apos;ll receive {formatUsd(done.bonus)} in bonus credit after payment, for regular-priced services and skincare.</p> : null}
+              <HolidayHoursNote />
               <p className={styles.successCall}>Questions? Call <a href={`tel:+1${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
             </div>
           </div>
@@ -279,6 +287,7 @@ export default function GiftCardRequest() {
             </button>
             {status === "error" ? <p className={styles.formError} role="alert">We couldn&apos;t send your request. Please call <a href={`tel:+1${PHONE_TEL}`}>{PHONE_DISPLAY}</a> and we&apos;ll help directly.</p> : null}
             <p className={styles.note}>This is a request, not an instant purchase. We&apos;ll contact you to arrange secure payment.</p>
+            <HolidayHoursNote />
           </form>
         )}
       </div>

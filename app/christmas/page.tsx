@@ -8,6 +8,7 @@ import { buildCalendarView } from "@/lib/xmas/offers.server";
 import { resolveXmasState } from "@/lib/xmas/state.server";
 import { xmasSans, xmasSerif } from "@/lib/xmas/fonts";
 import { ONLINE_BOOKING_URL, PHONE_DISPLAY } from "@/lib/constants";
+import { HOLIDAY_HOURS_LINE, holidayHoursActive } from "@/lib/data/holidayHours";
 import { openGraphFor } from "@/lib/seo/metadata";
 import styles from "@/components/xmas/Xmas.module.css";
 
@@ -98,7 +99,7 @@ export default async function ChristmasPage({ searchParams }: { searchParams: Se
             <li>Holiday prices cannot be combined with other specials, membership discounts or promotional gift-card bonus credit. Purchased gift-card funds may be used as payment.</li>
             <li>Treatment eligibility, dosing and suitability are determined by a provider at consultation. Results vary and are not guaranteed.</li>
             <li>Purchased promotional services and packages are valid for 365 days from purchase. Complimentary products and gifts while supplies last, with no substitutions.</li>
-            <li>Harmony Med Spa · 2184 Gulf Gate Dr., Unit B, Sarasota, FL 34231 · <a href="tel:+19419238990">{PHONE_DISPLAY}</a> · Mon–Fri 9–5</li>
+            <li>Harmony Med Spa · 2184 Gulf Gate Dr., Unit B, Sarasota, FL 34231 · <a href="tel:+19419238990">{PHONE_DISPLAY}</a> · Mon–Fri 9–5{holidayHoursActive() ? ` · ${HOLIDAY_HOURS_LINE}` : null}</li>
           </ul>
         </div>
       </section>

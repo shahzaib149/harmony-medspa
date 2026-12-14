@@ -55,6 +55,14 @@ for (const [label, iso, openDay] of cases) {
   });
 }
 
+test("Day 11 shows Christmas Eve hours and the next reply date", () => {
+  const offer = offerForDay(11);
+  assert.equal(offer.date, 24);
+  assert.match(offer.closedNotice ?? "", /9 AM–12 PM/);
+  assert.match(offer.closedNotice ?? "", /Monday, Dec 28/);
+  assert.match(offer.successMessage, /Monday, Dec 28/);
+});
+
 test("Day 7 $150 absent before Dec 20 00:00 ET", () => {
   for (const iso of ["2026-12-10T12:00:00-05:00", "2026-12-19T23:59:59-05:00"]) {
     const view = buildCalendarView(xmasState(at(iso)));
