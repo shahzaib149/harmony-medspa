@@ -323,3 +323,18 @@
   }
 }
 
+
+/* 12 Days of Christmas nav item (shown Dec 1–25 only). */
+.premiumHeader :global(.nav-christmas) {
+  color: #E7C46A !important;
+  font-weight: 700;
+  text-shadow: 0 0 14px rgba(231, 196, 106, 0.35);
+}
+.premiumHeader :global(.nav-christmas::before) {
+  content: "\2744\FE0E";
+  margin-right: 6px;
+  font-size: 0.85em;
+  color: #F4E2B0;
+}
+.premiumHeader :global(.nav-christmas:hover),
+.premiumHeader :global(.nav-christmas.is-active) { color: #F6E3A8 !important; }

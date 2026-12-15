@@ -32,12 +32,14 @@ export default function XmasCalendar({ view }: { view: CalendarView }) {
 
   return (
     <>
-      <div className={styles.cab} role="group" aria-label="Advent calendar, December 14 to 25">
+      <div className={styles.cab} role="group" aria-label="Advent calendar, December 14 to 25" id="xmas-calendar">
         {view.doors.map((d) => (
           <button key={d.day} type="button" className={`${styles.door} ${styles[d.state]}`} aria-expanded={selected === d.day} aria-controls="xmas-panel"
             aria-label={`Day ${d.day}, December ${d.date}, ${doorLabel(d)}`} onClick={() => choose(d.day)}>
-            <span className={styles.n}>{d.day}</span>
-            <span className={styles.d}>Dec {d.date}</span>
+            <span className={styles.tag}>
+              <span className={styles.n}>{d.day}</span>
+              <span className={styles.d}>Dec {d.date} · {d.weekday.slice(0, 3)}</span>
+            </span>
             <span className={styles.s}>{doorLabel(d)}</span>
           </button>
         ))}

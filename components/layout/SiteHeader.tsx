@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import NavDropdown, { type NavDropdownLink } from "@/components/layout/NavDropdown";
 import styles from "./SiteHeader.module.css";
 import { ONLINE_BOOKING_URL, PHONE_TEL } from "@/lib/constants";
+import { useChristmasNavActive } from "@/lib/promotions/useChristmasNavActive";
 
 type SiteHeaderProps = {
   /** Header style variant class (site-header | team-header | contact-page-header) plus utilities. */
@@ -131,6 +132,7 @@ const isPageScrolledOnServer = () => false;
 export default function SiteHeader({ className, homeHref = "/", section: sectionOverride }: SiteHeaderProps) {
   const pathname = usePathname() ?? "";
   const section = sectionOverride ?? sectionFor(pathname);
+  const showChristmas = useChristmasNavActive();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"about" | "patient" | null>(null);
 
@@ -195,6 +197,7 @@ export default function SiteHeader({ className, homeHref = "/", section: section
                   </button>
                   <NavLink href="/services" active={section === "services"} onClick={closeMobileMenu}>Services</NavLink>
                   <NavLink href="/pricing" active={section === "pricing"} onClick={closeMobileMenu}>Pricing</NavLink>
+                  {showChristmas ? <NavLink href="/christmas" className="nav-christmas" active={pathname === "/christmas"} onClick={closeMobileMenu}>Christmas</NavLink> : null}
                   <NavLink href="/shop" active={section === "shop"} onClick={closeMobileMenu}>Shop</NavLink>
                   <button type="button" className={section === "patient" ? "is-active" : undefined} onClick={() => setMobilePanel("patient")}>
                     Patient Center
@@ -217,6 +220,7 @@ export default function SiteHeader({ className, homeHref = "/", section: section
         <Image src="/images/logo-transparent.png" alt="Harmony Med Spa" width={270} height={111} priority />
       </NavLink>
       <nav className="nav-right flex gap-[clamp(28px,4vw,62px)] items-center pt-[12px] justify-end max-[1050px]:p-0 max-[1050px]:gap-[22px] max-[720px]:flex-wrap max-[720px]:justify-center max-[720px]:gap-x-[18px] max-[720px]:gap-y-[8px] max-[720px]:text-[length:12px] max-[430px]:gap-x-[13px] max-[430px]:text-[length:11px]" aria-label="Primary right">
+        {showChristmas ? <NavLink href="/christmas" className="nav-christmas" active={pathname === "/christmas"}>Christmas</NavLink> : null}
         <NavLink href="/shop" active={section === "shop"}>Shop</NavLink>
         <NavDropdown label="Patient Center" links={patientCenterLinks} active={section === "patient"} pathname={pathname} />
         <NavLink href="/contact-us" active={section === "contact"}>Contact Us</NavLink>

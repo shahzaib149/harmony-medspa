@@ -17,7 +17,7 @@ function toE164(raw: string) {
 }
 
 /** "Join the Christmas list": posts only to Make "12 Days Signup 2026". No Ads conversion (not a lead). */
-export default function XmasSignupForm({ preview }: { preview: boolean }) {
+export default function XmasSignupForm({ preview, phase }: { preview: boolean; phase: "teaser" | "open" | "ended" }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -64,7 +64,7 @@ export default function XmasSignupForm({ preview }: { preview: boolean }) {
   }
 
   if (status === "done") {
-    return <div className={styles.ok} role="status"><strong>You’re on Harmony’s Christmas list{emailConsent && smsConsent ? " by email and text" : emailConsent ? " by email" : " by text"}!</strong> The first gift opens Monday, December 14.</div>;
+    return <div className={styles.ok} role="status"><strong>You’re on Harmony’s Christmas list{emailConsent && smsConsent ? " by email and text" : emailConsent ? " by email" : " by text"}!</strong> {phase === "teaser" ? "The first gift opens Monday, December 14." : "Today’s gift is open now, and a new one opens each day at 12:00 AM ET."}</div>;
   }
 
   return (

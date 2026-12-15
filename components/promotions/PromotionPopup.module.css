@@ -14,6 +14,10 @@
 .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-height: calc(100dvh - 32px); }
 .photo { position: relative; border-right: 1px solid rgba(217, 188, 122, 0.28); }
 .photoInner { position: absolute; inset: 0; border-radius: 0; }
+/* The gift card is a wide cut-out: show the whole card on a dark, softly lit stage instead of cropping it. */
+.photoCard { background: radial-gradient(ellipse at 50% 45%, rgba(217, 188, 122, 0.22), transparent 62%), #0b0b0d; }
+.photoCard .photoInner { background: transparent; }
+.photoCard .photoInner img { object-fit: contain !important; padding: 28px 22px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55)); }
 .body {
   position: relative;
   display: grid;

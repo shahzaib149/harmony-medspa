@@ -93,7 +93,7 @@ function PromotionDialog({ pathname }: { pathname: string }) {
       onClick={(event) => { if (event.target === dialog.current) close(); }}
     >
       <div className={styles.layout}>
-        <div className={styles.photo}>
+        <div className={`${styles.photo} ${phase.image === "giftCard" ? styles.photoCard : ""}`}>
           <OfferImage slot={phase.image ?? "provider"} sizes="(max-width: 760px) 1px, 320px" className={styles.photoInner} />
         </div>
         <div className={`${styles.body} ${noir.grain}`}>
