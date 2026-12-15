@@ -1,6 +1,6 @@
 export const providers = [
   {
-    file: "clear_team_1.jpg",
+    file: "jessica-simone.jpg",
     name: "Jessica N Simone, AGNP-C",
     title: "Owner · Board-Certified Nurse Practitioner of Aesthetic & Integrative Medicine",
     bio: "Jessica Simone, AGNP-C, is an advanced practice nurse who is board-certified by the American Academy of Nurse Practitioners. Jessica delivers top-level aesthetic care to men and women at Harmony Med Spa.",
@@ -12,7 +12,7 @@ export const providers = [
     ]
   },
   {
-    file: "team_2.jpg",
+    file: "elizabeth-emery.jpg",
     name: "Elizabeth Emery, LE",
     title: "Licensed Esthetician",
     bio: "Meet Elizabeth Emery, a vibrant and passionate Licensed Esthetician at Harmony Med Spa, whose enthusiasm for skincare is as radiant as the results she delivers. Elizabeth brings a fresh and dynamic approach.",
@@ -47,7 +47,7 @@ export const providers = [
     ]
   },
   {
-    file: "team_5.jpg",
+    file: "hayden-alamo.jpg",
     name: "Hayden Alamo, RMA",
     title: "Chief Operating Officer & Registered Medical Assistant",
     bio: "Hayden is the Chief Operating Officer and one of two Registered Medical Assistants at Harmony Med Spa. He earned his Bachelor's degree in Industrial Engineering from the University of South Florida.",

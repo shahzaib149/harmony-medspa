@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next";
 import MobileCallBar from "@/components/ui/MobileCallBar";
 import Image from "next/image";
 import Link from "next/link";
@@ -182,7 +182,7 @@ export default function MedicalWeightLossLandingPage() {
 
         <section className={styles.providerSection} aria-labelledby="provider-heading">
           <div className={styles.providerImageWrap}>
-            <Image src="/images/providers/clear_team_1.jpg" alt="Jessica Simone, AGNP-C, owner and medical provider at Harmony Med Spa" fill sizes="(max-width: 760px) 100vw, 44vw" className={styles.providerImage} />
+            <Image src="/images/providers/jessica-simone.jpg" alt="Jessica Simone, AGNP-C, owner and medical provider at Harmony Med Spa" fill sizes="(max-width: 760px) 100vw, 44vw" className={styles.providerImage} />
             <div className={styles.providerStamp}><ShieldCheck size={20} aria-hidden="true" /><span>Board-certified<br />provider care</span></div>
           </div>
           <div className={styles.providerCopy}>

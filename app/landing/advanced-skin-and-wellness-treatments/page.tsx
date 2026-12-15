@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next";
 import MobileCallBar from "@/components/ui/MobileCallBar";
 import Image from "next/image";
 import Link from "next/link";
@@ -252,7 +252,7 @@ export default function AdvancedSkinWellnessLandingPage() {
         <section className={styles.providerSection} aria-labelledby="provider-heading">
           <div className={styles.providerImageWrap}>
             <Image
-              src="/images/providers/clear_team_1.jpg"
+              src="/images/providers/jessica-simone.jpg"
               alt="Jessica Simone, AGNP-C, Harmony Med Spa owner and medical provider"
               fill
               sizes="(max-width: 760px) 100vw, 44vw"

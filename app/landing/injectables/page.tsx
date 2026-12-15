@@ -157,7 +157,7 @@ export default function InjectablesLandingPage() {
         <section className={styles.providerSection} aria-labelledby="provider-heading">
           <div className={styles.providerImageWrap}>
             <Image
-              src="/images/providers/clear_team_1.jpg"
+              src="/images/providers/jessica-simone.jpg"
               alt="Jessica Simone, AGNP-C, Harmony Med Spa owner and medical provider"
               fill
               sizes="(max-width: 760px) 100vw, 44vw"

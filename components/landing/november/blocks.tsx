@@ -204,7 +204,7 @@ export function StepTimeline({ steps }: { steps: readonly { title: string; body:
 
 const PROVIDERS = [
   { name: "Dr. Victoria Andarcia, MD", role: "Board-certified internal medicine physician · integrative and hormonal health", image: "/images/providers/Dr._Andarcia_square.jpg" },
-  { name: "Jessica Simone, AGNP-C", role: "Board-certified nurse practitioner · aesthetic and integrative medicine", image: "/images/providers/clear_team_1.jpg" },
+  { name: "Jessica Simone, AGNP-C", role: "Board-certified nurse practitioner · aesthetic and integrative medicine", image: "/images/providers/jessica-simone.jpg" },
 ];
 
 export function Providers({ intro }: { intro: string }) {

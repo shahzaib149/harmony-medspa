@@ -15,7 +15,7 @@ import { openGraphFor } from "@/lib/seo/metadata";
 
 // Jessica's card on this page: name, credential, title and the visible card bio
 // (not fullBio, which sits behind the modal).
-const jessica = providers.find((provider) => provider.file === "clear_team_1.jpg");
+const jessica = providers.find((provider) => provider.file === "jessica-simone.jpg");
 const [jessicaName, jessicaCredential] = jessica ? jessica.name.split(", ") : [];
 const teamSchema = [
   buildBreadcrumbSchema([{ name: "Home", url: "/" }, { name: "Our Team", url: "/our-team" }]),

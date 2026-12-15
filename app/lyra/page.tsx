@@ -108,7 +108,7 @@ export default function LyraEventPage() {
                     <p>Dr. Victoria Andarcia, MD, and Jessica Simone, AGNP-C, lead your care.</p>
                     <div className={l.avatars}>
                       <span className={l.avatar}><Image src="/images/providers/Dr._Andarcia_square.jpg" alt="Portrait of Dr. Victoria Andarcia, MD" fill sizes="44px" /></span>
-                      <span className={l.avatar}><Image src="/images/providers/clear_team_1.jpg" alt="Portrait of Jessica Simone, AGNP-C" fill sizes="44px" /></span>
+                      <span className={l.avatar}><Image src="/images/providers/jessica-simone.jpg" alt="Portrait of Jessica Simone, AGNP-C" fill sizes="44px" /></span>
                     </div>
                   </div>
                 </article>
