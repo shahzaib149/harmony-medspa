@@ -30,7 +30,90 @@
   padding: calc(var(--site-header-h, 96px) + clamp(40px, 6vw, 88px)) max(5vw, 18px) clamp(96px, 10vw, 140px);
   text-align: center;
 }
-.heroInner { z-index: 1; }
+.heroInner { z-index: 2; }
+.heroTree {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(124px, 28vw, 162px);
+  height: auto;
+  margin: 24px auto 0;
+  pointer-events: none;
+}
+.heroOrnaments { display: none; }
+
+@media (width < 1100px) {
+  .hero { padding-bottom: clamp(48px, 6vw, 68px); }
+}
+
+@media (max-width: 599px) {
+  .hero { padding-top: 64px; }
+}
+
+@media (min-width: 1100px) {
+  .heroInner { max-width: 750px; }
+  .heroTree {
+    position: absolute;
+    inset-inline-end: max(22px, calc((100vw - 1580px) / 2));
+    bottom: clamp(54px, 4.4vw, 78px);
+    width: min(22vw, 352px);
+    margin: 0;
+  }
+
+  .heroOrnaments {
+    display: block;
+    position: absolute;
+    inset-block-start: var(--site-header-h, 96px);
+    inset-inline-start: max(22px, calc((100vw - 1520px) / 2));
+    width: min(18vw, 230px);
+    height: 280px;
+    pointer-events: none;
+  }
+
+  .ornament {
+    --drop: 142px;
+    --size: 54px;
+    position: absolute;
+    inset-block-start: var(--drop);
+    inset-inline-start: 37%;
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 31% 25%, #ffe4a4, #c99e48 30%, #956321 66%, #513511);
+    box-shadow: inset -3px -5px 10px #44230e7a, 0 10px 26px #08160e70;
+  }
+  .ornament::before {
+    content: "";
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    inset-inline-start: 50%;
+    width: 1px;
+    height: var(--drop);
+    background: linear-gradient(transparent, #ddbd7199 48%, #ddbd71);
+  }
+  .ornament::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 96%;
+    inset-inline-start: 40%;
+    width: 20%;
+    height: 7px;
+    border-radius: 2px 2px 0 0;
+    background: var(--x-foil);
+  }
+  .ornament:nth-child(2) {
+    --drop: 212px;
+    --size: 70px;
+    inset-inline-start: 61%;
+    background: radial-gradient(circle at 31% 25%, #fbc0a0, #ab2537 29%, #701625 66%, #390a13);
+  }
+  .ornament:nth-child(3) {
+    --drop: 236px;
+    --size: 29px;
+    inset-inline-start: 15%;
+    opacity: 0.8;
+  }
+}
 .eyebrow { color: var(--x-gold2); letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; font-weight: 500; margin: 0; }
 .eyebrow span { color: var(--x-gold); }
 .lede { max-width: 62ch; margin: 0 auto 22px; color: #e6dcc6; font-size: 18px; }

@@ -56,6 +56,11 @@ export default async function ChristmasPage({ searchParams }: { searchParams: Se
       <SiteHeader className="site-header" />
       <header className={styles.hero} data-no-reveal>
         <Snow />
+        <div className={styles.heroOrnaments} aria-hidden="true">
+          <span className={styles.ornament} />
+          <span className={styles.ornament} />
+          <span className={styles.ornament} />
+        </div>
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           {preview ? <p className={styles.previewTag}>Preview for review. Forms are switched off.</p> : null}
           <p className={styles.eyebrow}><span aria-hidden="true">✦</span> Harmony Med Spa · Sarasota · December 14–25 <span aria-hidden="true">✦</span></p>
@@ -81,6 +86,14 @@ export default async function ChristmasPage({ searchParams }: { searchParams: Se
             </div>
           ) : null}
         </div>
+        <Image
+          className={styles.heroTree}
+          src="/images/christmas/hero-tree.webp"
+          width={720}
+          height={1080}
+          sizes="(min-width: 1100px) min(22vw, 352px), 162px"
+          alt=""
+        />
         <Garland className={styles.heroGarland} />
       </header>
 
