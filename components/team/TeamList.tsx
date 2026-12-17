@@ -12,7 +12,6 @@ type Provider = (typeof providers)[number];
 // Services Jessica is certified in or offers, from her full bio.
 const ownerSpecialties = [
   "Dermal fillers & neurotoxins",
-  "PDO thread lifts",
   "Bioidentical hormone therapy",
   "Certified EvexiPEL provider",
   "RF microneedling",

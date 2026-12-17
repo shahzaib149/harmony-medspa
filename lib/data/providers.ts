@@ -7,12 +7,12 @@ export const providers = [
     fullBio: [
       "Jessica Simone, AGNP-C, is an advanced practice nurse who is board-certified by the American Academy of Nurse Practitioners. Jessica delivers top-level aesthetic care to men and women at Harmony Med Spa in Sarasota, Florida.",
       "After serving several years as a pain management provider, Jessica switched her medical focus to regenerative medicine and aesthetics. She has a passion for providing minimally invasive therapies that help her clients look and feel their best.",
-      "She's certified in injection therapies such as dermal fillers, Botox(R) and other neurotoxins, and PDO thread lifts. Jessica also offers bioidentical hormone replacement therapy and is a certified Evexipel provider.",
+      "She's certified in injection therapies such as dermal fillers, Botox(R) and other neurotoxins. Jessica also offers bioidentical hormone replacement therapy and is a certified Evexipel provider.",
       "Other aesthetic treatments Jessica offers at Harmony Med Spa include signature facials, RF microneedling, microblading, and laser hair removal. As part of her commitment to overall health and well-being, she also offers a medical weight loss program that takes a supportive approach to rapid but healthy weight reduction."
     ]
   },
   {
-    file: "elizabeth-emery.jpg",
+    file: "lizzy-emery.jpg",
     name: "Elizabeth Emery, LE",
     title: "Licensed Esthetician",
     bio: "Meet Elizabeth Emery, a vibrant and passionate Licensed Esthetician at Harmony Med Spa, whose enthusiasm for skincare is as radiant as the results she delivers. Elizabeth brings a fresh and dynamic approach.",
