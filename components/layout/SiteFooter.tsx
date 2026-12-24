@@ -131,6 +131,10 @@ export default function SiteFooter() {
               <Image src="/images/footer/main.png" alt="2024 Best in Business award, medical weight loss and skin rejuvenation in Sarasota" width={212} height={212} className={styles.award} />
               <Image src="/images/footer/bbb.png" alt="BBB Accredited Business, A+ rating" width={293} height={61} className={styles.bbb} />
             </div>
+            <div className={styles.awards}>
+              <Image src="/images/awards/businessrate-2026-harmony.webp" alt="BusinessRate Best of 2026 award, Harmony Med Spa" width={1278} height={1600} sizes="96px" className={styles.plaque} />
+              <Image src="/images/awards/businessrate-2026-jessica-simone.webp" alt="BusinessRate Top 3 2026 award, Jessica Simone, AGNP-C" width={1278} height={1600} sizes="96px" className={styles.plaque} />
+            </div>
           </div>
 
           <FooterLinks title="Explore" links={exploreLinks} />

@@ -28,6 +28,8 @@ export type OfferView = {
   bundles?: { value: string; label: string; contents: string; retail: number; soldOut: boolean }[];
   bundlePrice?: { nonmember: number; member: number };
   vipTiers?: { label: string; monthly: number }[];
+  /** Day 10: the travel-size gifts, by brand. The guest picks one. */
+  gifts?: { brand: string; items: string[] }[];
   notes: string[];
   closedNotice?: string;
   successMessage: string;

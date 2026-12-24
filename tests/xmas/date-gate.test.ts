@@ -109,3 +109,12 @@ test("fixed offers match the approved prices", () => {
   assert.match(offerForDay(1).finePrint, /valid for 365 days from purchase/);
   assert.ok(!JSON.stringify(Array.from({ length: 12 }, (_, i) => offerForDay(i + 1))).includes("March 31"));
 });
+
+test("Day 10 offers the six approved travel-size gifts, only on Day 10", () => {
+  assert.deepEqual(offerForDay(10).gifts, [
+    { brand: "Revision Skincare", items: ["CMT Post-Procedure Cream", "DermProtect Barrier Defense", "Brightening Facial Wash", "D.E.J. Daily Boosting Serum"] },
+    { brand: "Skinbetter Science", items: ["Even Intensive Skin Tone Correcting Serum", "Alto Advanced Defense and Repair Serum"] },
+  ]);
+  assert.match(offerForDay(10).notes.join(" "), /Regular membership dues apply/);
+  for (let day = 1; day <= 12; day++) if (day !== 10) assert.equal(offerForDay(day).gifts, undefined);
+});

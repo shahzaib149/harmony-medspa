@@ -152,6 +152,17 @@ function OfferPanel({ offer, preview }: { offer: OfferView; preview: boolean }) 
         </div>
       ) : null}
 
+      {offer.gifts ? (
+        <div className={styles.gifts}>
+          <h3 className={styles.h3}>Choose one travel-size gift</h3>
+          <div className={styles.giftCols}>
+            {offer.gifts.map((g) => (
+              <div key={g.brand}><h4>{g.brand}</h4><ul>{g.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
       <ul className={styles.terms}>
         {offer.notes.map((n) => <li key={n}>{n}</li>)}
         <li>{offer.finePrint}</li>
@@ -199,6 +210,7 @@ function RequestForm({ offer, preview, area, option, setOption, bundle, setBundl
   const [emailConsent, setEmailConsent] = useState(false);
   const [smsConsent, setSmsConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [gift, setGift] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const busy = useRef(false);
@@ -213,10 +225,10 @@ function RequestForm({ offer, preview, area, option, setOption, bundle, setBundl
       const b = bundles.find((x) => x.value === bundle);
       return { option: b ? b.label : "none available", price: money(isMember ? offer.bundlePrice.member : offer.bundlePrice.nonmember) };
     }
-    if (offer.kind === "vip") return { option: "new VIP Beauty Bank enrollment", price: "from $159/mo" };
+    if (offer.kind === "vip") return { option: `new VIP Beauty Bank enrollment${gift ? `, gift: ${gift}` : ""}`, price: "from $159/mo" };
     const o = offer.options![option] ?? offer.options![0];
     return { option: o.label, price: money(isMember ? o.member : o.nonmember) };
-  }, [offer, area, option, bundle, bundles, isMember]);
+  }, [offer, area, option, bundle, bundles, gift, isMember]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -227,6 +239,7 @@ function RequestForm({ offer, preview, area, option, setOption, bundle, setBundl
     if (!EMAIL.test(email.trim())) return setError("Please enter a valid email address.");
     if (formatUsPhoneE164(phone).length !== 12) return setError("Please enter a 10-digit US mobile number.");
     if (offer.kind === "bundles" && !bundles.length) return setError("Every bundle is sold out. Please call us.");
+    if (offer.gifts && !gift) return setError("Please choose your travel-size gift.");
     busy.current = true;
     setStatus("sending");
     try {
@@ -286,6 +299,15 @@ function RequestForm({ offer, preview, area, option, setOption, bundle, setBundl
         <div className={styles.field}><label className={styles.label} htmlFor="xmas-option">Package</label>
           <select id="xmas-option" className={styles.input} value={option} onChange={(e) => setOption(Number(e.target.value))}>
             {offer.options.map((o, i) => <option key={o.value} value={i}>{o.label}</option>)}
+          </select></div>
+      ) : null}
+      {offer.gifts ? (
+        <div className={styles.field}><label className={styles.label} htmlFor="xmas-gift">Travel-size gift</label>
+          <select id="xmas-gift" className={styles.input} value={gift} onChange={(e) => setGift(e.target.value)}>
+            <option value="">Choose your gift</option>
+            {offer.gifts.map((g) => (
+              <optgroup key={g.brand} label={g.brand}>{g.items.map((item) => <option key={item} value={`${g.brand} ${item}`}>{item}</option>)}</optgroup>
+            ))}
           </select></div>
       ) : null}
       {offer.kind === "areas" ? <p className={styles.note}>Area: <strong>{summary.option}</strong> (change it above)</p> : null}
