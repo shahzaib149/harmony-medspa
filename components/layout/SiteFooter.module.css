@@ -209,6 +209,12 @@
   height: auto;
 }
 
+.plaque {
+  width: 96px;
+  height: auto;
+  border-radius: 4px;
+}
+
 .column {
   min-width: 0;
 }

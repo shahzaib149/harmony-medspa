@@ -385,6 +385,14 @@ export function HomeReviews() {
           </li>
         ))}
       </ul>
+      <div className={`${styles.wrap} ${styles.awards}`}>
+        <div>
+          <h3>Recognized by BusinessRate in 2026</h3>
+          <p>Two awards in the Medical Spa category for Gulf Gate Estates, Sarasota, powered by Google Reviews.</p>
+        </div>
+        <Image src="/images/awards/businessrate-2026-harmony.webp" alt="BusinessRate Best of 2026 award: Harmony Med Spa, Medical Spa, Gulf Gate Estates, Sarasota, FL" width={1278} height={1600} sizes="220px" />
+        <Image src="/images/awards/businessrate-2026-jessica-simone.webp" alt="BusinessRate Top 3 2026 award: Jessica Simone, AGNP-C, Medical Spa, Gulf Gate Estates, Sarasota, FL" width={1278} height={1600} sizes="220px" />
+      </div>
     </section>
   );
 }

@@ -247,6 +247,11 @@
 .table td, .table th { padding: 10px 6px; border-bottom: 1px solid var(--x-line); text-align: left; vertical-align: top; }
 .table th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-mute); }
 .num { text-align: right !important; white-space: nowrap; }
+.gifts { margin: 18px 0; }
+.giftCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 28px; }
+.giftCols h4 { margin: 8px 0 6px; font-size: 14px; font-weight: 600; color: var(--x-red2); }
+.giftCols ul { margin: 0; padding: 0; list-style: none; }
+.giftCols li + li { margin-top: 4px; }
 .terms { padding-left: 18px; color: var(--x-mute); font-size: 14px; }
 .terms li + li { margin-top: 6px; }
 .terms a { color: inherit; }

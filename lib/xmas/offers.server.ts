@@ -62,7 +62,11 @@ const OFFERS: Record<number, OfferData> = {
     notes: ["Provider eligibility required."] },
   10: { title: "VIP Beauty Bank + Travel Skincare Gift", subtitle: "New VIP membership enrollment", treatmentInterest: "Memberships", kind: "vip",
     vipTiers: [{ label: "VIP Beauty Bank", monthly: 159 }, { label: "ELITE", monthly: 259 }, { label: "ULTIMATE", monthly: 349 }],
-    notes: ["One travel-size gift: skinbetter science Even Tone Correcting Serum, skinbetter science Alto Advanced Defense, or Revision Brightening Facial Wash.", "While supplies last, no substitutions."] },
+    gifts: [
+      { brand: "Revision Skincare", items: ["CMT Post-Procedure Cream", "DermProtect Barrier Defense", "Brightening Facial Wash", "D.E.J. Daily Boosting Serum"] },
+      { brand: "Skinbetter Science", items: ["Even Intensive Skin Tone Correcting Serum", "Alto Advanced Defense and Repair Serum"] },
+    ],
+    notes: ["New VIP Beauty Bank members choose one complimentary travel-size product when they join today.", "Regular membership dues apply.", "While supplies last, no substitutions."] },
   11: { title: "Signature Facial Trio", subtitle: "Three facials", treatmentInterest: "Facials", kind: "fixed",
     options: [{ value: "Signature Facial Trio", label: "Signature Facial Trio", regular: 290.70, nonmember: 249, member: 229 }],
     notes: ["Cannot replace a membership-included facial."], closedNotice: CHRISTMAS_EVE_NOTICE },
