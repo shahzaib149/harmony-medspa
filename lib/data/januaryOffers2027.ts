@@ -1,8 +1,9 @@
 /**
  * January Wellness Specials 2027: the single source for every price, term and date of the two
  * exam offers (popup, homepage band, /january-specials, service pages, paid landing pages).
- * Client brief Dec 29, 2026. Never advertise a discount on GLP-1 medication, and never name it
- * on /landing/* pages: those use `paidCondition`.
+ * Client brief Dec 29, 2026. Never advertise a discount on medication. This file ships to the
+ * homepage and the ad landing pages, so it names no prescription drug or drug class: the full
+ * medication terms live only in app/january-specials/page.tsx.
  */
 
 /** America/New_York. Start inclusive; end exclusive (= after Jan 31 2027 23:59 ET). */
@@ -32,8 +33,6 @@ export type JanuaryOffer = {
   memberPrice: string;
   regularPrice?: string;
   condition: string;
-  /** Same condition for paid landing pages: no prescription drug terms. */
-  paidCondition: string;
   /** When the injections and the IV coupon are given. */
   signUp: string;
 };
@@ -48,7 +47,6 @@ export const januaryOffers: Record<JanuaryOfferId, JanuaryOffer> = {
     memberPrice: "$179",
     regularPrice: "$306",
     condition: "Labs and treatment are separate.",
-    paidCondition: "Labs and treatment are separate.",
     signUp: "When you sign up and pay your exam fee, you also receive:",
   },
   weightLoss: {
@@ -58,8 +56,7 @@ export const januaryOffers: Record<JanuaryOfferId, JanuaryOffer> = {
     name: "Initial medical weight loss exam",
     price: "$49.99",
     memberPrice: "Free",
-    condition: "With enrollment in at least one month of GLP-1 treatment at regular pricing.",
-    paidCondition: "With enrollment in at least one month of treatment at regular pricing.",
+    condition: "With enrollment in at least one month of treatment at regular pricing.",
     signUp: "When you enroll, you also receive:",
   },
 };

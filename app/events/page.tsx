@@ -3,6 +3,8 @@ export const metadata = { title: "Events", alternates: { canonical: "/events" },
 import Image from "next/image";
 import Link from "next/link";
 import { Search } from "lucide-react";
+import EventFeature from "@/components/events/EventFeature";
+import UntilEventEnds from "@/components/events/UntilEventEnds";
 import SiteHeader from "@/components/layout/SiteHeader";
 import HeroMedia from "@/components/layout/HeroMedia";
 import SiteFooter from "@/components/layout/SiteFooter";
@@ -18,6 +20,8 @@ export default function EventsPage() {
         <HeroMedia path="/events" />
         <h1><TypewriterText text="events" letterDelay={110} caret ignoreReducedMotion /></h1>
       </section>
+
+      <UntilEventEnds><EventFeature /></UntilEventEnds>
 
       <section className="events-content grid grid-cols-[minmax(0,820px)_390px] gap-[90px] w-[min(100%_-_48px,1300px)] my-0 mx-auto pt-[108px] pb-[142px] px-0 max-[1050px]:grid-cols-[minmax(0,680px)] max-[1050px]:justify-center max-[1050px]:gap-[46px] max-[1050px]:pt-[76px] max-[720px]:w-[min(100%_-_32px,640px)] max-[720px]:pt-[56px] max-[720px]:pb-[76px] max-[720px]:px-0">
         <article className="events-main min-w-[0] text-[#4f5966] text-[length:19px] leading-[1.74] [&_p]:mt-0 [&_p]:mb-[33px] [&_p]:mx-0 max-[720px]:text-[length:16px] max-[720px]:leading-[1.65]" aria-labelledby="events-title">

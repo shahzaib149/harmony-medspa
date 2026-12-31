@@ -11,7 +11,7 @@ function subscribe(onChange: () => void) {
   return () => window.clearTimeout(timer);
 }
 
-/** Server render uses the server clock; the browser clock decides after hydration. */
+/** False in server HTML, then the browser clock decides: static pages built in December must not carry the bonus into January. */
 export function useGiftCardBonusActive(): boolean {
-  return useSyncExternalStore(subscribe, () => giftCardBonusActive(), () => giftCardBonusActive());
+  return useSyncExternalStore(subscribe, () => giftCardBonusActive(), () => false);
 }

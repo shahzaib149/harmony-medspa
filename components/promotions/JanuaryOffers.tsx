@@ -15,12 +15,12 @@ import { useJanuaryOffersActive } from "@/lib/promotions/useJanuaryOffersActive"
 import styles from "./JanuaryOffers.module.css";
 
 /**
- * One offer with its full terms. `paid` swaps in the wording allowed on ad landing pages.
+ * One offer with its terms. `condition` replaces the general wording where medication may be named.
  * Not date-gated: callers decide whether the offers are running. The button also pre-selects this
  * treatment in a form that listens for "harmony:set-interest".
  */
-export function JanuaryOfferCard({ id, paid = false, ctaHref, ctaLabel, headingLevel: Heading = "h3" }: {
-  id: JanuaryOfferId; paid?: boolean; ctaHref: string; ctaLabel: string; headingLevel?: "h2" | "h3";
+export function JanuaryOfferCard({ id, condition, ctaHref, ctaLabel, headingLevel: Heading = "h3" }: {
+  id: JanuaryOfferId; condition?: string; ctaHref: string; ctaLabel: string; headingLevel?: "h2" | "h3";
 }) {
   const offer = januaryOffers[id];
   return (
@@ -39,7 +39,7 @@ export function JanuaryOfferCard({ id, paid = false, ctaHref, ctaLabel, headingL
       </dl>
       <p className={styles.condition}>
         {offer.regularPrice ? <>Regular price {offer.regularPrice}. </> : null}
-        {paid ? offer.paidCondition : offer.condition}
+        {condition ?? offer.condition}
       </p>
       <p className={styles.signUp}>{offer.signUp}</p>
       <ul className={styles.extras}>
@@ -56,7 +56,7 @@ export function JanuaryLandingOffer({ id, formId }: { id: JanuaryOfferId; formId
   if (!useJanuaryOffersActive()) return null;
   return (
     <section className={`${styles.landing} ${displayFont.variable}`} aria-label="January special">
-      <JanuaryOfferCard id={id} paid headingLevel="h2" ctaHref={`#${formId}`} ctaLabel="Request this offer" />
+      <JanuaryOfferCard id={id} headingLevel="h2" ctaHref={`#${formId}`} ctaLabel="Request this offer" />
     </section>
   );
 }
@@ -70,7 +70,7 @@ export function JanuaryHeroPrice({ id, className, labelClassName, children = nul
   return (
     <p className={className ?? styles.heroPrice}>
       <span className={labelClassName ?? styles.heroLabel}>{JANUARY_DATES}</span>
-      <span>{offer.name}: <strong>{offer.price}</strong>, members <strong>{offer.memberPrice.toLowerCase()}</strong>. {offer.paidCondition}</span>
+      <span>{offer.name}: <strong>{offer.price}</strong>, members <strong>{offer.memberPrice.toLowerCase()}</strong>. {offer.condition}</span>
     </p>
   );
 }

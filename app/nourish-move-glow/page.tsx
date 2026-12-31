@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import type { Metadata } from "next";
-import { CalendarDays, MapPin, Phone } from "lucide-react";
+import { CalendarDays, Check, MapPin, Phone } from "lucide-react";
 import NourishRsvpForm from "@/components/events/NourishRsvpForm";
 import LeafSpray from "@/components/events/LeafSpray";
 import PoweredByCodeSquad from "@/components/layout/PoweredByCodeSquad";
@@ -121,20 +121,21 @@ export default function NourishMoveGlowPage() {
           </div>
         </section>
 
-        {NMG_PACKAGES.length ? (
-          <section className={styles.packages} aria-labelledby="packages-title">
-            <h2 id="packages-title">Event packages</h2>
-            <ul>
+        <section className={styles.packages} aria-labelledby="packages-title">
+          <div className={styles.packagesInner}>
+            <h2 id="packages-title">Keep working with both providers after the event</h2>
+            <p className={styles.packagesIntro}>Ashley and Jessica build your plan together, from the food on your plate to your medical care. You get personal guidance from both, and Thrive and Transform add bloodwork, so your plan for long-term wellness starts with your own health data.</p>
+            <ul className={styles.packageList}>
               {NMG_PACKAGES.map((p) => (
                 <li key={p.name}>
-                  <h3>{p.name}</h3>
-                  {p.price ? <p className={styles.price}>{p.price}</p> : null}
-                  <ul>{p.details.map((d) => <li key={d}>{d}</li>)}</ul>
+                  <div className={styles.packageHead}><h3>{p.name}</h3><p>{p.price}</p></div>
+                  <ul>{p.details.map((d) => <li key={d}><Check size={18} aria-hidden="true" />{d}</li>)}</ul>
                 </li>
               ))}
             </ul>
-          </section>
-        ) : null}
+            <p className={styles.packagesNote}>The event itself is free, and you don’t need a package to attend. Questions about a package? Call <TrackedCall href={PHONE_HREF} placement="packages">{PHONE_DISPLAY}</TrackedCall>.</p>
+          </div>
+        </section>
 
         <section className={styles.visit} aria-labelledby="visit-title">
           <svg className={styles.wave} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">

@@ -17,7 +17,7 @@ function subscribe(onChange: () => void) {
   return () => window.clearTimeout(timer);
 }
 
-/** Server render uses the server clock; the browser clock decides after hydration. */
+/** False in server HTML, then the browser clock decides: static pages built in December must not carry the link into January. */
 export function useChristmasNavActive(): boolean {
-  return useSyncExternalStore(subscribe, () => christmasNavActive(), () => christmasNavActive());
+  return useSyncExternalStore(subscribe, () => christmasNavActive(), () => false);
 }

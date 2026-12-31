@@ -13,6 +13,9 @@ import { displayFont } from "@/lib/fonts";
 import { openGraphFor } from "@/lib/seo/metadata";
 import styles from "./page.module.css";
 
+/** Full medication terms. Ads never link here; the homepage, popup and ad pages use the general wording. */
+const WEIGHT_LOSS_CONDITION = "With enrollment in at least one month of GLP-1 treatment at regular pricing.";
+
 /*
  * January Wellness Specials, January 4–31, 2027. The window is checked on the server on every
  * request, so no price is sent before January 4 or after January 31 (Eastern time).
@@ -72,7 +75,7 @@ export default async function JanuarySpecialsPage() {
         <>
           <section className={styles.offers} aria-label="January offers" data-no-reveal>
             <JanuaryOfferCard id="hormone" headingLevel="h2" ctaHref="#request" ctaLabel="Request the hormone exam" />
-            <JanuaryOfferCard id="weightLoss" headingLevel="h2" ctaHref="#request" ctaLabel="Request the weight loss exam" />
+            <JanuaryOfferCard id="weightLoss" condition={WEIGHT_LOSS_CONDITION} headingLevel="h2" ctaHref="#request" ctaLabel="Request the weight loss exam" />
           </section>
 
           <section className={styles.lower}>

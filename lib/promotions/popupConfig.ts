@@ -54,7 +54,7 @@ export const promotionPopupPhases: PromotionPopupPhase[] = [
   {
     id: "january-2027-wellness", startsAt: JANUARY_WINDOW.startsAt, endsAt: JANUARY_WINDOW.endsAt,
     eyebrow: "January 4–31", title: "January wellness specials",
-    body: `Initial hormone exam ${hormone.price}, members ${hormone.memberPrice}. Initial weight loss exam ${weightLoss.price}, members free, with enrollment in at least one month of GLP-1 treatment at regular pricing. Sign up for either and receive four vitamin injections plus 50% off your first IV therapy session.`,
+    body: `Initial hormone exam ${hormone.price}, members ${hormone.memberPrice}. Initial weight loss exam ${weightLoss.price}, members free, with enrollment in at least one month of treatment at regular pricing. Sign up for either and receive four vitamin injections plus 50% off your first IV therapy session.`,
     primaryCta: { label: "See both specials", href: JANUARY_PATH, action: "january_specials" },
     secondaryCta: { label: "Request an exam", href: `${JANUARY_PATH}#request`, action: "january_request" },
     note: "Labs and treatment are separate. Subject to provider evaluation and eligibility.",

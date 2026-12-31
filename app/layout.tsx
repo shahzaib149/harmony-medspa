@@ -6,6 +6,7 @@ import PromotionPopupLoader from "@/components/promotions/PromotionPopupLoader";
 import { promotionPopupPhases } from "@/lib/promotions/popupConfig";
 import PhoneClickTracker from "@/components/PhoneClickTracker";
 import GiftCardBonusBar from "@/components/promotions/GiftCardBonusBar";
+import EventBar from "@/components/events/EventBar";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMedicalClinicSchema, buildWebSiteSchema } from "@/lib/schema";
@@ -60,6 +61,7 @@ export default function RootLayout({
         {/* Popup code (and its campaign data) ships only while a phase is scheduled. */}
         {promotionPopupPhases.length > 0 ? <PromotionPopupLoader /> : null}
         <GiftCardBonusBar />
+        <EventBar />
         <ScrollReveal />
       </body>
     </html>
